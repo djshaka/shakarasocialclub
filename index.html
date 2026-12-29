@@ -944,16 +944,16 @@ const BY = Object.fromEntries(ALL.map(p => [p.id, p]));
 const COL = {
   pearlw:{n:"Pearl", c:"#EAE1DD", id:106}, black:{n:"Club Black", c:"#141010", id:101}, chalk:{n:"Chalk", c:"#E0D9C7", id:102}, taupe:{n:"Taupe", c:"#9E7F76", id:103}, caramel:{n:"Caramel", c:"#CD9A62", id:104}, chocolate:{n:"Chocolate", c:"#4B2E27", id:105},
   blush:{n:"Blush", c:"#E9ACBC", id:201}, petal:{n:"Petal", c:"#C49693", id:202}, hotpink:{n:"Hot Pink", c:"#EF6091", id:203}, fuchsia:{n:"Fuchsia", c:"#A0085B", id:204}, red:{n:"Cherry Red", c:"#AD2D37", id:205}, wine:{n:"Wine", c:"#622F3C", id:206},
-  lavender:{n:"Lavender", c:"#AB8DCE", id:301}, butter:{n:"Butter", c:"#F7F5C9", id:302}, marigold:{n:"Marigold", c:"#DF8F12", id:303}, mustard:{n:"Mustard", c:"#C08C37", id:304},
+  lavender:{n:"Lavender", c:"#AB8DCE", id:301}, butter:{n:"Butter", c:"#F7F5C9", id:302}, marigold:{n:"Marigold", c:"#DF8F12", id:303}, mustard:{n:"Mustard", c:"#C08C37", id:304}, hilite:{n:"Highlighter", c:"#F3F315", id:409},
   peach:{n:"Peach", c:"#E9B58B", id:701}, tangerine:{n:"Orange", c:"#E7480D", id:702},
-  mint:{n:"Mint", c:"#98D1CE", id:401}, sage:{n:"Sage", c:"#928F71", id:402}, emerald:{n:"Emerald", c:"#2B7345", id:403}, powder:{n:"Powder Blue", c:"#B8C5C9", id:404}, turquoise:{n:"Turquoise", c:"#0E818C", id:405}, denim:{n:"Denim", c:"#6294B0", id:406}, cobalt:{n:"Cobalt", c:"#1B44AA", id:407},
+  mint:{n:"Mint", c:"#98D1CE", id:401}, lime:{n:"Lime", c:"#BFBB46", id:408}, sage:{n:"Sage", c:"#928F71", id:402}, emerald:{n:"Emerald", c:"#2B7345", id:403}, powder:{n:"Powder Blue", c:"#B8C5C9", id:404}, turquoise:{n:"Turquoise", c:"#0E818C", id:405}, denim:{n:"Denim", c:"#6294B0", id:406}, cobalt:{n:"Cobalt", c:"#1B44AA", id:407},
   leopard:{n:"Leopard", c:"radial-gradient(circle,#2E2B2B 0 24%,transparent 27%) 0 0/9px 9px,radial-gradient(circle,#2E2B2B 0 17%,transparent 20%) 4px 5px/9px 9px,#C9AE94", id:501},
   cheetah:{n:"Pink Cheetah", c:"radial-gradient(circle,#292827 0 22%,transparent 25%) 0 0/7px 7px,radial-gradient(circle,#292827 0 16%,transparent 19%) 3px 4px/7px 7px,#8F755B", id:502},
   zebra:{n:"Zebra", c:"repeating-linear-gradient(58deg,#141010 0 3px,#F4F0E8 3px 7px)", id:503},
   pearl:{n:"White", c:"#F1EAE6", id:601}, cream:{n:"Cream & Green", c:"#E9DCC2", id:602}
 };
 const SHADE_GROUPS = [["Neutrals", ["pearlw","black","chalk","taupe","caramel","chocolate"]], ["Pinks and reds", ["blush","petal","hotpink","fuchsia","red","wine"]],
-  ["Purples and yellows", ["lavender","butter","marigold","mustard"]], ["Oranges", ["peach","tangerine"]], ["Greens and blues", ["mint","sage","emerald","powder","turquoise","denim","cobalt"]], ["Prints", ["leopard","cheetah","zebra"]]];
+  ["Purples and yellows", ["lavender","butter","hilite","marigold","mustard"]], ["Oranges", ["peach","tangerine"]], ["Greens and blues", ["mint","lime","sage","emerald","powder","turquoise","denim","cobalt"]], ["Prints", ["leopard","cheetah","zebra"]]];
 const NIGHTS = [
   {id:"brunch", n:"Brunch", img:"img/cut/w-girly-front.png", bg:"radial-gradient(70% 60% at 30% 20%,#F6C99B,transparent),linear-gradient(160deg,#E8A87C,#B8504A)"},
   {id:"owambe", n:"Owambe", img:"img/cut/tee-ikoyi-back.png", bg:"radial-gradient(60% 50% at 70% 25%,#E3CB8F,transparent),linear-gradient(160deg,#C9A04E,#6E1419)"},
@@ -969,7 +969,7 @@ ALL.forEach(p => { const tee = CITY.includes(p);
   p.groups = tee ? [["Colours", ["pearl", "black"]]] : p === CAP ? [["Colours", ["cream"]]] : SHADE_GROUPS;
   p.shades = p.groups.flatMap(g => g[1]); p.styles = tee ? ["ss", "ls"] : [];
   p.pics = {[(tee ? "ss" : "") + "|" + p.col[0]]: [p.f, p.b]}; });
-const GIRLY_SHADES = ["black","chalk","taupe","caramel","chocolate","blush","petal","hotpink","fuchsia","red","wine","lavender","butter","marigold","mustard","mint","sage","emerald","powder","turquoise","denim","cobalt","peach"];
+const GIRLY_SHADES = ["black","chalk","taupe","caramel","chocolate","blush","petal","hotpink","fuchsia","red","wine","lavender","butter","marigold","mustard","mint","sage","emerald","powder","turquoise","denim","cobalt","peach","lime","hilite"];
 ALL.forEach(p => { const cp = (k, c) => [`img/cut/colours/${k}-${c}-front.png`, `img/cut/colours/${k}-${c}-back.png`];
   if (p.id === "girly") GIRLY_SHADES.forEach(c => { p.pics["|" + c] = cp("girly", c); });
   if (["girly", "zip", "pant"].includes(p.id)) p.pics["|tangerine"] = cp(p.id, "tangerine"); });
