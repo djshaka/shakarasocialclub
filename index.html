@@ -1003,6 +1003,8 @@ ALL.forEach(p => { const cp = (k, c) => [`img/cut/colours/${k}-${c}-front.png`, 
   if (p.id === "girly") GIRLY_SHADES.forEach(c => { p.pics["|" + c] = cp("girly", c); });
   if (["girly", "zip", "pant"].includes(p.id)) p.pics["|tangerine"] = cp(p.id, "tangerine");
   if (["zip", "pant"].includes(p.id)) ["pearlw", ...GIRLY_SHADES.filter(c => c !== "black")].forEach(c => { p.pics["|" + c] = cp(p.id, c); }); });
+// City tees in Club Black (Garland Dec 29: "The black shirts" showed the white shirt). No long sleeve picture yet, so both sleeves show the short sleeve.
+CITY.forEach(p => { const k = [`img/cut/tee-${p.id}-black-front.png`, `img/cut/tee-${p.id}-black-back.png`]; p.pics["ss|black"] = k; p.pics["ls|black"] = k; });
 HIS.forEach(p => { if (p.fixed) { p.groups = [["Colours", [p.fixed]]]; p.shades = [p.fixed]; } });
 SOLID_KEYS.filter(c => c !== "pearlw").forEach(c => { BY.rose.pics["|" + c] = [`img/cut/colours/rose-${c}-front.png`, `img/cut/colours/rose-${c}-back.png`]; });
 const PRINTS_MADE = ["leopard", "cheetah", "zebra"];
