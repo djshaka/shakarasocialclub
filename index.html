@@ -1003,8 +1003,9 @@ ALL.forEach(p => { const cp = (k, c) => [`img/cut/colours/${k}-${c}-front.png`, 
   if (p.id === "girly") GIRLY_SHADES.forEach(c => { p.pics["|" + c] = cp("girly", c); });
   if (["girly", "zip", "pant"].includes(p.id)) p.pics["|tangerine"] = cp(p.id, "tangerine");
   if (["zip", "pant"].includes(p.id)) ["pearlw", ...GIRLY_SHADES.filter(c => c !== "black")].forEach(c => { p.pics["|" + c] = cp(p.id, c); }); });
-// City tees in Club Black (Garland Dec 29: "The black shirts" showed the white shirt). No long sleeve picture yet, so both sleeves show the short sleeve.
-CITY.forEach(p => { const k = [`img/cut/tee-${p.id}-black-front.png`, `img/cut/tee-${p.id}-black-back.png`]; p.pics["ss|black"] = k; p.pics["ls|black"] = k; });
+// City tees in Club Black (Garland Dec 29: "The black shirts" showed the white shirt) and the long sleeve (Garland Dec 29: "We also need long sleeve shirts."): chest + back + a tone-on-tone 2027 on the left forearm.
+CITY.forEach(p => { const k = (s, c) => [`img/cut/tee-${p.id}${s}${c}-front.png`, `img/cut/tee-${p.id}${s}${c}-back.png`];
+  p.pics["ss|black"] = k("", "-black"); p.pics["ls|pearl"] = k("-ls", ""); p.pics["ls|black"] = k("-ls", "-black"); });
 HIS.forEach(p => { if (p.fixed) { p.groups = [["Colours", [p.fixed]]]; p.shades = [p.fixed]; } });
 SOLID_KEYS.filter(c => c !== "pearlw").forEach(c => { BY.rose.pics["|" + c] = [`img/cut/colours/rose-${c}-front.png`, `img/cut/colours/rose-${c}-back.png`]; });
 const PRINTS_MADE = ["leopard", "cheetah", "zebra"];
@@ -1015,6 +1016,8 @@ ALL.forEach(p => PRINTS_MADE.forEach(k => {
 }));
 const priceOf = (p, style) => p.num + (TEE_STYLES[style] ? TEE_STYLES[style].add : 0);
 const picOf = (p, style, col) => p.pics[(p.styles.length ? style : "") + "|" + col];
+// Contrast Band Culotte without Club Black (Garland Dec 30, "Yes to all"): the plain black Rib Knit Culotte already covers black.
+BY.culotteband.groups = SHADE_GROUPS.map(([n, cs]) => [n, cs.filter(c => c !== "black")]); BY.culotteband.shades = BY.culotteband.groups.flatMap(g => g[1]); delete BY.culotteband.pics["|black"];
 const firstPic = p => { const k = Object.keys(p.pics)[0].split("|"); return {style: k[0], col: k[1], pic: p.pics[Object.keys(p.pics)[0]]}; };
 const ROOM = {
   blush:"radial-gradient(80% 70% at 50% 15%,#FDEBF0,transparent),linear-gradient(170deg,#F4CFDA,#E3A9B9)",
