@@ -245,7 +245,7 @@ const HELP = [
       ["what", "What is Shakara Social Club?", `<p>A contemporary social club with a personalized calendar, meaningful hospitality and opportunities to connect. Intentional nights where music, art, hospitality and ambitious people come together, and clothes made to be seen in. Curated by DJ SHAKA.</p><p><a href="#/story/new-to-shakara">New to Shakara? Start here</a></p>`],
       ["word", "What does shakara mean?", `<p><b>shakara</b>, adj. stylish, impressive, worth showing off. To show off, to pose, to arrive like you meant it.</p>`],
       ["list", "What do I get on the list?", `<ul><li>You hear about every drop before the launch.</li><li>Invites the public never sees.</li><li>The calendar of nights, sent to you first.</li></ul><p><a href="#rsvp">Get on the list</a></p>`],
-      ["nights", "What are the nights?", `<p>Afrohouse, house and culture. Rooftops, lounges and long tables. New dates go up as they are booked, and the list hears first.</p><p><a href="#nights">See the calendar</a> or <a href="#/story/nights">shop by night</a>.</p>`],
+      ["nights", "What are the nights?", `<p>Afrohouse, house and culture. Rooftops, lounges and long tables. New dates go up as they are booked, and the list hears first.</p><p><a href="#nights">See the calendar</a> or <a href="#/story/nights">shop by occasion</a>.</p>`],
       ["sealed", "What are the sealed series?", `<p>Shakara Airlines, Shakara Yacht Club and The Drink Series are being made now. They stay sealed until the list opens them.</p>`],
       ["launch", "When is the launch?", `<p>The official launch is Saturday, March 6. Checkout opens that day.</p>`]]}
 ];
@@ -295,7 +295,7 @@ function drawSitemap(el) {
       ${col(`#/${g}`, `${gN} home`, [link(`#/shop?g=${g}&line=week`, "What's new"), link(`#/shop?g=${g}&max=50`, "Under $50"), link(`#/shop?g=${g}`, `All ${gN.toLowerCase()} clothes`)])}
       ${col(`#/shop?g=${g}`, "Clothes", cats)}
       ${col(`#/shop?g=${g}`, "Collections", lines)}
-      ${col("#/story/nights", "Shop by night", nights)}
+      ${col("#/story/nights", "Shop by occasion", nights)}
       ${col(`#/colours/${g}`, "Shop by colour", cols, "c2")}</div></section>`; };
   const acc = ALL.filter(p => ["caps", "bags"].includes(p.cat));
   el.innerHTML = `<div class="wrap">${crumb([["#/", "Home"], [0, "Sitemap"]])}<h1 class="big">Sitemap</h1>
