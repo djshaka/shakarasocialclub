@@ -182,10 +182,10 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 @media (max-width:760px){#colTiles{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-right:0;padding-right:0}#colTiles .tile{flex:none}}
 .sw2 button{border:0;background:none;padding:6px 0;font:400 16px/1 var(--body);color:var(--mute);border-bottom:1px solid transparent}
 .sw2 button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
 @media (max-width:760px){
-  .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1*var(--side));padding-right:var(--side)}
-  .tiles::-webkit-scrollbar{display:none}
-  .tile,.tiles.scroll .tile{flex:0 0 44vw;scroll-snap-align:start}
+  .tiles,.tiles.scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 4px;overflow:visible;margin-right:0;padding-right:0}
+  .tile,.tiles.scroll .tile{flex:none}
 }
 
 
