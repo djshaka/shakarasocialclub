@@ -939,7 +939,36 @@ const CITY = [
 const CAP = {id:"cap", name:"Make Ashewo Dem Para Again Cap", cat:"caps", f:"img/cut/cap-ashewo-front.png", b:"img/cut/cap-ashewo-back.png", eye:"The Club Cap", price:"$42",
   line:"Trucker cap. Cream foam front, forest green brim, cream mesh back.", list:["MAKE ASHEWO / DEM PARA / AGAIN in dark green on the front","Small Shakara script patch on the back","5-panel trucker","Foam front, mesh back, snap back"], sizes:["One size"],
   love:"Cream foam front, forest green brim. Made for brunch.", care:"Foam front and mesh back. Spot clean only."};
-const ALL = [...SET, ...CITY, CAP];
+const SOLID_KEYS = ["pearlw","black","chalk","taupe","caramel","chocolate","blush","petal","hotpink","fuchsia","red","wine","lavender","butter","marigold","mustard","hilite","peach","tangerine","mint","lime","sage","emerald","powder","turquoise","denim","cobalt"];
+const STUDIO = [
+  {id:"bra", name:"Studio Bra", cat:"active", price:"$48", def:"tangerine", line:"Scoop neck, thin straps, wide band. Small script between the cups.",
+   list:["Low scoop neck, thin straps","Wide smooth underband","Small Shakara script between the cups","Polyester and spandex, 4-way stretch"],
+   love:"Made for the Pilates morning and the brunch after.", care:"Polyester and spandex. Full care details come on the label."},
+  {id:"shorts", name:"Studio Biker Short", cat:"active", price:"$52", def:"tangerine", line:"High waist, short leg. Small script on the front, below the waistband.",
+   list:["High rise, wide smooth waistband","Short biker length","Small Shakara script on the front, below the waistband","Polyester and spandex, 4-way stretch"],
+   love:"Pairs with the Studio Bra in the same shade.", care:"Polyester and spandex. Full care details come on the label."},
+  {id:"tank", name:"Ribbed Crop Tank", cat:"tees", price:"$42", def:"peach", line:"Fitted rib knit, square neck, thin straps. Small script on the chest.",
+   list:["Fitted, cropped at the waist","Square neck, thin straps","Small Shakara script on the chest","Cotton and spandex rib knit"],
+   love:"Pairs with the culotte for the lounge set.", care:"Cotton and spandex. Full care details come on the label."},
+  {id:"culotte", name:"Rib Knit Culotte", cat:"pants", price:"$58", def:"peach", line:"High waist, wide cropped leg, soft rib knit. Small script on the waistband.",
+   list:["High rise, wide smooth waistband","Wide leg, cropped below the knee","Small Shakara script on the waistband","Cotton and spandex rib knit"],
+   love:"Pairs with the Ribbed Crop Tank in the same shade.", care:"Cotton and spandex. Full care details come on the label."},
+  {id:"culotteband", name:"Contrast Band Culotte", cat:"pants", price:"$62", def:"peach", line:"Wide cropped rib culotte with a chocolate waistband and hem.",
+   list:["High rise, chocolate rib waistband","Wide leg, cropped below the knee, chocolate rib hem","Small Shakara script on the waistband","Cotton and spandex rib knit"],
+   love:"The lounge set: Peach with chocolate trim, with the Ribbed Crop Tank.", care:"Cotton and spandex. Full care details come on the label."},
+  {id:"halfzip", name:"Cropped Half Zip", cat:"hoodies", price:"$68", def:"tangerine", line:"Cropped half zip pullover, funnel neck, raglan sleeves. Small script on the chest.",
+   list:["Cropped at the waist, rib cuffs and hem","Funnel neck, silver half zip","Small Shakara script on the left chest","Soft brushed fleece"],
+   love:"Cropped at the waist, in every Studio Set shade.", care:"Cotton fleece. Wash cold inside out, tumble dry low."}
+].map(p => ({...p, f:`img/cut/colours/${p.id}-${p.def}-front.png`, b:`img/cut/colours/${p.id}-${p.def}-front.png`, eye:"The Studio Set", sizes:WOMENS}));
+const HIS = [
+  {id:"rose", name:"Rose Zip Hoodie", cat:"hoodies", g:"women", price:"$98", def:"pearlw", f:"img/cut/hood-rose-front.png", b:"img/cut/hood-rose-back.png", eye:"The Club Hoodies",
+   line:"Cream zip hoodie. Rose pink script on the chest, a long-stem rose down each sleeve.", list:["Heavyweight fleece zip hoodie","Rose pink Shakara script across the chest","A long-stem rose down each sleeve","Cotton fleece"],
+   love:"The script on the front, a rose on each arm.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"polo", name:"Shakara Social Club Golf Polo", cat:"tees", g:"men", price:"$59", def:"black", fixed:"black", f:"img/cut/polo-golf-front.png", b:"img/cut/polo-golf-front.png", eye:"The Club Polo",
+   line:"Black golf polo. Houston skyline and putting green printed round the body.", list:["Short sleeve performance polo, three button placket","Houston skyline and golf course print","Shakara Social Club crest on the chest and sleeves","Polyester, moisture wicking"],
+   love:"Made for golf days. The photo on it is our own.", care:"Polyester. Wash cold, hang dry."}
+].map(p => ({...p, sizes: p.g === "women" ? WOMENS : UNISEX}));
+const ALL = [...SET, ...STUDIO, ...HIS, ...CITY, CAP];
 const BY = Object.fromEntries(ALL.map(p => [p.id, p]));
 const COL = {
   pearlw:{n:"Pearl", c:"#EAE1DD", id:106}, black:{n:"Club Black", c:"#141010", id:101}, chalk:{n:"Chalk", c:"#E0D9C7", id:102}, taupe:{n:"Taupe", c:"#9E7F76", id:103}, caramel:{n:"Caramel", c:"#CD9A62", id:104}, chocolate:{n:"Chocolate", c:"#4B2E27", id:105},
@@ -947,10 +976,10 @@ const COL = {
   lavender:{n:"Lavender", c:"#AB8DCE", id:301}, butter:{n:"Butter", c:"#F7F5C9", id:302}, marigold:{n:"Marigold", c:"#DF8F12", id:303}, mustard:{n:"Mustard", c:"#C08C37", id:304}, hilite:{n:"Highlighter", c:"#F3F315", id:409},
   peach:{n:"Peach", c:"#E9B58B", id:701}, tangerine:{n:"Orange", c:"#E7480D", id:702},
   mint:{n:"Mint", c:"#98D1CE", id:401}, lime:{n:"Lime", c:"#BFBB46", id:408}, sage:{n:"Sage", c:"#928F71", id:402}, emerald:{n:"Emerald", c:"#2B7345", id:403}, powder:{n:"Powder Blue", c:"#B8C5C9", id:404}, turquoise:{n:"Turquoise", c:"#0E818C", id:405}, denim:{n:"Denim", c:"#6294B0", id:406}, cobalt:{n:"Cobalt", c:"#1B44AA", id:407},
-  leopard:{n:"Leopard", c:"radial-gradient(circle,#2E2B2B 0 24%,transparent 27%) 0 0/9px 9px,radial-gradient(circle,#2E2B2B 0 17%,transparent 20%) 4px 5px/9px 9px,#C9AE94", id:501},
-  cheetah:{n:"Pink Cheetah", c:"radial-gradient(circle,#292827 0 22%,transparent 25%) 0 0/7px 7px,radial-gradient(circle,#292827 0 16%,transparent 19%) 3px 4px/7px 7px,#8F755B", id:502},
-  zebra:{n:"Zebra", c:"repeating-linear-gradient(58deg,#141010 0 3px,#F4F0E8 3px 7px)", id:503},
-  pearl:{n:"White", c:"#F1EAE6", id:601}, cream:{n:"Cream & Green", c:"#E9DCC2", id:602}
+  leopard:{n:"Leopard", c:"url(img/prints/leopard-tile.png) 0 0/40px 40px repeat,#C9AE94", id:501},
+  cheetah:{n:"Pink Cheetah", c:"url(img/prints/cheetah-tile.png) 0 0/40px 40px repeat,#8F755B", id:502},
+  zebra:{n:"Zebra", c:"url(img/prints/zebra-tile.png) 0 0/40px 40px repeat,#F4F0E8", id:503},
+  pearl:{n:"White", c:"#F1EAE6", id:601}, navy:{n:"Navy", c:"#283149", id:410}, washbrown:{n:"Washed Brown", c:"#3B3129", id:107}, cream:{n:"Cream & Green", c:"#E9DCC2", id:602}
 };
 const SHADE_GROUPS = [["Neutrals", ["pearlw","black","chalk","taupe","caramel","chocolate"]], ["Pinks and reds", ["blush","petal","hotpink","fuchsia","red","wine"]],
   ["Purples and yellows", ["lavender","butter","hilite","marigold","mustard"]], ["Oranges", ["peach","tangerine"]], ["Greens and blues", ["mint","lime","sage","emerald","powder","turquoise","denim","cobalt"]], ["Prints", ["leopard","cheetah","zebra"]]];
@@ -961,10 +990,10 @@ const NIGHTS = [
   {id:"yacht", n:"Yacht Day", bg:"linear-gradient(180deg,#f39b63,#b6485f 44%,#2a3f6b 45%,#16264a)", sealed:"Shakara Yacht Club is still sealed. The list opens it first."},
   {id:"pilates", n:"Pilates Morning", img:"img/cut/w-pant-front.png", bg:"radial-gradient(60% 50% at 40% 20%,#fff1f4,transparent),linear-gradient(160deg,#F5D7DF,#E8B4C0 55%,#8C6B66)"}
 ];
-const META = {zip:["women",["black"],["pilates","club"]], pant:["women",["black"],["club","brunch"]], girly:["women",["pearlw"],["brunch","owambe"]], cap:["unisex",["cream"],["brunch"]]};
+const META = {halfzip:["women",["tangerine"],["pilates","brunch"]], culotteband:["women",["peach"],["brunch","pilates"]], culotte:["women",["peach"],["brunch","pilates"]], rose:["women",["pearlw"],["brunch","club"]], polo:["men",["black"],["brunch"]], bra:["women",["tangerine"],["pilates"]], shorts:["women",["tangerine"],["pilates"]], tank:["women",["peach"],["brunch","pilates"]], zip:["women",["black"],["pilates","club"]], pant:["women",["black"],["club","brunch"]], girly:["women",["pearlw"],["brunch","owambe"]], cap:["unisex",["cream"],["brunch"]]};
 ALL.forEach(p => { const m = META[p.id] || ["unisex", ["pearl","black"], ["brunch","owambe","club"]];
   p.g = m[0]; p.col = m[1]; p.night = m[2]; p.num = parseInt(String(p.price).replace(/\D/g, ""), 10) || 0;
-  p.group = SET.includes(p) ? SET : CITY.includes(p) ? CITY : [CAP, ...SET]; });
+  p.group = SET.includes(p) ? SET : STUDIO.includes(p) ? STUDIO : HIS.includes(p) ? HIS : CITY.includes(p) ? CITY : [CAP, ...SET]; });
 ALL.forEach(p => { const tee = CITY.includes(p);
   p.groups = tee ? [["Colours", ["pearl", "black"]]] : p === CAP ? [["Colours", ["cream"]]] : SHADE_GROUPS;
   p.shades = p.groups.flatMap(g => g[1]); p.styles = tee ? ["ss", "ls"] : [];
@@ -972,7 +1001,16 @@ ALL.forEach(p => { const tee = CITY.includes(p);
 const GIRLY_SHADES = ["black","chalk","taupe","caramel","chocolate","blush","petal","hotpink","fuchsia","red","wine","lavender","butter","marigold","mustard","mint","sage","emerald","powder","turquoise","denim","cobalt","peach","lime","hilite"];
 ALL.forEach(p => { const cp = (k, c) => [`img/cut/colours/${k}-${c}-front.png`, `img/cut/colours/${k}-${c}-back.png`];
   if (p.id === "girly") GIRLY_SHADES.forEach(c => { p.pics["|" + c] = cp("girly", c); });
-  if (["girly", "zip", "pant"].includes(p.id)) p.pics["|tangerine"] = cp(p.id, "tangerine"); });
+  if (["girly", "zip", "pant"].includes(p.id)) p.pics["|tangerine"] = cp(p.id, "tangerine");
+  if (["zip", "pant"].includes(p.id)) ["pearlw", ...GIRLY_SHADES.filter(c => c !== "black")].forEach(c => { p.pics["|" + c] = cp(p.id, c); }); });
+HIS.forEach(p => { if (p.fixed) { p.groups = [["Colours", [p.fixed]]]; p.shades = [p.fixed]; } });
+SOLID_KEYS.filter(c => c !== "pearlw").forEach(c => { BY.rose.pics["|" + c] = [`img/cut/colours/rose-${c}-front.png`, `img/cut/colours/rose-${c}-back.png`]; });
+const PRINTS_MADE = ["leopard", "cheetah", "zebra"];
+STUDIO.forEach(p => SOLID_KEYS.forEach(c => { const pic = `img/cut/colours/${p.id}-${c}-front.png`; p.pics["|" + c] = [pic, pic]; }));
+ALL.forEach(p => PRINTS_MADE.forEach(k => {
+  if (["girly", "zip", "pant", "rose"].includes(p.id)) p.pics["|" + k] = [`img/cut/colours/${p.id}-${k}-front.png`, `img/cut/colours/${p.id}-${k}-back.png`];
+  else if (STUDIO.includes(p)) { const pic = `img/cut/colours/${p.id}-${k}-front.png`; p.pics["|" + k] = [pic, pic]; }
+}));
 const priceOf = (p, style) => p.num + (TEE_STYLES[style] ? TEE_STYLES[style].add : 0);
 const picOf = (p, style, col) => p.pics[(p.styles.length ? style : "") + "|" + col];
 const firstPic = p => { const k = Object.keys(p.pics)[0].split("|"); return {style: k[0], col: k[1], pic: p.pics[Object.keys(p.pics)[0]]}; };
@@ -1031,7 +1069,7 @@ const MEGA = {
     cols:[["Cities", CITY.map(p => [p.city, "id:" + p.id])], ["Sealed series", [["Shakara Airlines","jump:#highlights"],["Shakara Yacht Club","jump:#highlights"],["The Drink Series","jump:#highlights"]]],
       ["Help", [["Shipping and returns","jump:#help"]]]]},
   women: {big:[["Shop all women","go:g=women"],["The Pink Script Set","go:cat=sets"],["The Girly Tee","id:girly"],["Shop by colour","jump:#colour"]],
-    cols:[["Clothes", [["Hoodies","go:g=women&cat=hoodies"],["Pants","go:g=women&cat=pants"],["Tees","go:g=women&cat=tees"],["Sets","go:cat=sets"]]], ["Accessories", [["The Club Cap","id:cap"]]],
+    cols:[["Clothes", [["Hoodies","go:g=women&cat=hoodies"],["Pants","go:g=women&cat=pants"],["Tees","go:g=women&cat=tees"],["Active","go:g=women&cat=active"],["Sets","go:cat=sets"]]], ["Accessories", [["The Club Cap","id:cap"]]],
       ["Nights", [["Brunch","go:night=brunch"],["Club Night","go:night=club"],["Pilates Morning","go:night=pilates"],["Owambe","go:night=owambe"]]]]},
   men: {big:[["Shop all men","go:g=men"],["The City Collection","go:cat=city"],["The Club Cap","id:cap"]],
     cols:[["Clothes", [["Tees","go:g=men&cat=tees"]]], ["Cities", CITY.map(p => [p.city, "id:" + p.id])], ["Accessories", [["The Club Cap","id:cap"]]]]},
@@ -1093,7 +1131,7 @@ const COLS = {
 };
 const CATS = {
   women: [{label:"Hoodies", bg:ROOM.pearl, imgs:[BY.zip.f], go:"g=women&cat=hoodies"}, {label:"Pants", bg:ROOM.pearl, imgs:[BY.pant.f], go:"g=women&cat=pants"},
-    {label:"Tees", bg:ROOM.pearl, imgs:[BY.girly.f], go:"g=women&cat=tees"}, {label:"Sets", bg:ROOM.blush, imgs:[BY.zip.b, BY.pant.b], go:"cat=sets"}, {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}],
+    {label:"Tees", bg:ROOM.pearl, imgs:[BY.girly.f], go:"g=women&cat=tees"}, {label:"Sets", bg:ROOM.blush, imgs:[BY.zip.b, BY.pant.b], go:"cat=sets"}, {label:"Active", bg:ROOM.blush, imgs:[BY.bra.f, BY.shorts.f], go:"g=women&cat=active"}, {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}],
   men: [{label:"Tees", bg:ROOM.pearl, imgs:[BY.houston.b], go:"g=men&cat=tees"}, {label:"City Tees", bg:cityRoom("berlin"), imgs:[BY.berlin.b, BY.ikoyi.b], go:"cat=city"},
     {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}]
 };
@@ -1235,14 +1273,14 @@ list.addEventListener("scroll", () => {
 }, {passive:true});
 $$(".env").forEach(env => env.addEventListener("click", () => { const open = env.classList.toggle("open"); env.setAttribute("aria-expanded", open); }));
 const F0 = {g:"all", cat:"", col:"", night:"", sort:"featured"}, F = {...F0};
-const SUB = [["","All"],["hoodies","Hoodies"],["tees","Tees"],["pants","Pants"],["caps","Caps"],["sets","Sets"],["city","City Collection"]];
+const SUB = [["","All"],["hoodies","Hoodies"],["tees","Tees"],["pants","Pants"],["active","Active"],["caps","Caps"],["sets","Sets"],["city","City Collection"]];
 $("#subcats").innerHTML = SUB.map(([v, t]) => `<button type="button" data-c="${v}" aria-pressed="false">${t}</button>`).join("");
 $("#fp-col").innerHTML = Object.entries(COL).filter(([k]) => ALL.some(p => p.col.includes(k))).map(([k, c]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="false"><i style="background:${c.c}"></i>${c.n}</button>`).join("");
 $("#fp-night").innerHTML = NIGHTS.map(n => `<button class="chip" type="button" data-v="${n.id}" aria-pressed="false">${n.n}</button>`).join("");
 let bigView = false;
 function shopItems() {
   const it = ALL.filter(p => (F.g === "men" ? p.g !== "women" : true)
-    && (!F.cat || (F.cat === "sets" ? SET.includes(p) : F.cat === "city" ? CITY.includes(p) : p.cat === F.cat))
+    && (!F.cat || (F.cat === "sets" ? (SET.includes(p) || STUDIO.includes(p)) : F.cat === "city" ? CITY.includes(p) : p.cat === F.cat))
     && (!F.col || p.col.includes(F.col)) && (!F.night || p.night.includes(F.night)));
   if (F.g === "women") it.sort((a, b) => (b.g === "women") - (a.g === "women"));
   if (F.sort === "low") it.sort((a, b) => (a.num || 1e9) - (b.num || 1e9));
