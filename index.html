@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Shakara Social Club</title>
-<meta name="description" content="Shakara Social Club. Clothes made to be seen in, nights made to be remembered. Houston first. Official launch March 6.">
+<title>Shakara Social Club | Clothes made to be seen in</title>
+<meta name="description" content="Shakara Social Club. Clothes made to be seen in, nights made to be remembered. Official launch March 6.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="theme-color" content="#140405">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +79,8 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 
 .promo{position:relative;height:calc(36px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--ink);color:#fff;overflow:hidden;
   font:400 13px/36px var(--body);padding-left:var(--side);padding-right:48px}
-.promo .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .6s}
+.promo .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.promo{height:auto;min-height:36px;line-height:1.35;padding-top:calc(9px + env(safe-area-inset-top,0px));padding-bottom:9px}.promo .t{white-space:normal}}
 .promo .t.up{transform:translateY(-100%);opacity:0}.promo .t.down{transform:translateY(100%);opacity:0}
 .promo .ul{font-size:13px;color:#fff;margin-left:6px}
 .promo .x{position:absolute;right:max(8px,env(safe-area-inset-right,0px));bottom:0;width:36px;height:36px;border:0;background:none;color:#fff;font-size:22px;line-height:1}
@@ -87,7 +91,9 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .hdr{position:absolute;top:10px;left:var(--side);right:max(clamp(16px,3.7vw,40px),env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto;height:56px;
   display:flex;align-items:center;gap:26px;padding:0 10px 0 16px;border-radius:14px;background:rgba(255,252,250,.84);
   backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 rgba(20,4,5,.05),0 10px 30px rgba(20,4,5,.10)}
-.hdr .logo img{height:38px;width:auto}
+.hdr .logo{display:flex;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none}
+.hdr .logo img{height:34px;width:auto}
+.wordmark{font:600 19px/1 var(--body);letter-spacing:-.03em;white-space:nowrap}
 .cats{display:flex;gap:24px;align-items:center}
 .cats button{position:relative;border:0;background:none;padding:10px 0;font:400 15px/1 var(--body);color:var(--ink)}
 .cats button.hot{color:var(--red)}
@@ -103,7 +109,11 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .ib.bump{animation:bump .5s cubic-bezier(.2,1.8,.4,1)}
 @keyframes bump{40%{transform:scale(1.25)}}
 .menu{display:none}
-@media (max-width:960px){.cats{display:none}.menu{display:grid}.hdr{gap:4px;padding-left:4px}.srchbtn span{display:none}}
+@media (max-width:960px){.cats{display:none}.menu{display:grid}.hdr{gap:4px;padding-left:12px;padding-right:4px}}
+
+@media (max-width:760px){.hdr{top:0;left:0;right:0;height:56px;border-radius:0;background:rgba(255,255,255,.97);box-shadow:0 1px 0 rgba(20,4,5,.08)}
+  .hdr .logo img{height:28px}.wordmark{font-size:16px}.srchbtn{padding:8px 6px;gap:5px;font-size:14px}.acts{gap:0}.ib{width:38px;height:38px}}
+@media (max-width:360px){.srchbtn span{display:none}}
 .dim{position:fixed;inset:0;z-index:38;background:rgba(20,4,5,.32);opacity:0;pointer-events:none;transition:opacity .3s}
 .dim.on{opacity:1;pointer-events:auto}
 .mega{position:fixed;z-index:39;left:var(--side);right:var(--side);max-width:1400px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(20,4,5,.18);
@@ -127,7 +137,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .hero{position:relative;height:calc(100svh - 36px);min-height:600px;overflow:hidden;background:var(--wine);color:#fff}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;background:var(--bg)}
 .slide.on{opacity:1}
-.slide .art{position:absolute;top:13%;bottom:9%;right:7%;width:44%}
+.slide .art{position:absolute;top:7%;bottom:0;right:5%;width:56%}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
 .slide.on .art{animation:kb 7s ease-out both}
 @keyframes kb{from{transform:scale(1.07)}to{transform:none}}
@@ -138,13 +148,14 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
   .mcard .count{flex-wrap:nowrap}.mcard .count div{min-width:0;flex:1}#rp-eye{display:none}}
 .wm{position:absolute;left:4%;top:16%;width:min(70vw,900px);opacity:.12;pointer-events:none}
 .cap{position:absolute;left:var(--side);bottom:clamp(36px,7vh,72px);right:var(--side);max-width:860px;z-index:3}
-.cap h1,.cap h2{font:400 clamp(40px,6.7vw,72px)/1.04 var(--body);letter-spacing:-.04em}
+.cap h1,.cap h2{font:500 clamp(50px,8vw,104px)/.98 var(--body);letter-spacing:-.045em;text-shadow:0 2px 28px rgba(20,4,5,.45)}
+.slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(rgba(20,4,5,0),rgba(20,4,5,.6));z-index:2;pointer-events:none}
 .cap p{margin:14px 0 28px;font:400 clamp(17px,2.3vw,28px)/1.3 var(--body);letter-spacing:-.02em;opacity:.94;max-width:34ch}
 .slide.on .cap{animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) .25s both}
 .hctl{position:absolute;right:var(--side);bottom:clamp(36px,7vh,72px);z-index:4;display:flex;gap:10px;align-items:center}
 @media (max-width:760px){
   .hero{height:calc(100svh - 36px);min-height:640px}
-  .slide .art{top:92px;bottom:46%;left:6%;right:6%;width:auto}
+  .slide .art{top:64px;bottom:12%;left:-2%;right:-2%;width:auto}
   .cap{bottom:100px}.hctl{bottom:28px}
 }
 
@@ -167,6 +178,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .tiles.scroll::-webkit-scrollbar{display:none}
 .tiles.scroll .tile{flex:0 0 calc((min(100vw,1480px) - 2*var(--side) - 12px)/4);scroll-snap-align:start}
 .sw2{display:flex;gap:22px}
+@media (max-width:760px){#colTiles{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-right:0;padding-right:0}#colTiles .tile{flex:none}}
 .sw2 button{border:0;background:none;padding:6px 0;font:400 16px/1 var(--body);color:var(--mute);border-bottom:1px solid transparent}
 .sw2 button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 @media (max-width:760px){
@@ -338,7 +350,26 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 
 .crumb{margin:0 0 18px;font:400 14px/1.3 var(--body);color:var(--mute)}
 .big{font:400 clamp(44px,8vw,96px)/1 var(--body);letter-spacing:-.045em}
-.big sup{font-size:16px;letter-spacing:0;vertical-align:top;margin-left:8px;color:var(--mute)}
+.big sup{display:block;margin:14px 0 0;font-size:16px;letter-spacing:0;vertical-align:baseline;color:var(--mute)}
+.crumb a{color:inherit}
+.off{display:none!important}
+
+.shero{position:relative;min-height:min(78svh,720px);overflow:hidden;color:#fff;background:var(--bg2)}
+.shero img{position:absolute;top:6%;bottom:0;right:4%;width:58%;height:94%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.4))}
+.shero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(rgba(20,4,5,0),rgba(20,4,5,.62));pointer-events:none}
+.shero .cap{position:absolute;left:var(--side);right:var(--side);bottom:clamp(36px,7vh,72px);z-index:2}
+.shero h1{font:500 clamp(50px,8vw,104px)/.98 var(--body);letter-spacing:-.045em;text-shadow:0 2px 28px rgba(20,4,5,.45)}
+.shero h1 em{font:italic 400 1em/1 var(--display);color:var(--gold2)}
+.shero p{margin:14px 0 26px;font:400 clamp(17px,2.2vw,24px)/1.3 var(--body);max-width:32ch}
+.cgroup{margin-top:44px}.cgroup h3{font:500 20px/1.2 var(--body);letter-spacing:-.02em}
+.newband{margin-top:clamp(64px,8vw,104px);padding:48px var(--side);background:#F4EEE9;text-align:center}
+.newband h2{font:400 clamp(32px,5vw,56px)/1.05 var(--body);letter-spacing:-.04em}.newband p{margin:12px auto 24px;max-width:46ch;color:var(--mute)}
+@media (max-width:760px){.shero{min-height:640px}.shero img{top:64px;bottom:12%;left:-2%;right:-2%;width:auto;height:auto}
+  #story .c2{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-right:0;padding-right:0}#story .c2 .tile{flex:none}
+  
+  body.pg-shop .fbar{position:fixed;top:auto;bottom:max(14px,env(safe-area-inset-bottom,0px));left:0;right:0;margin:0;z-index:35}
+  body.pg-shop .fbar .fin{justify-content:center;padding:0}body.pg-shop .vtog{margin-left:0}body.pg-shop #achips{display:none}
+  body.pg-shop .fpill{box-shadow:0 6px 18px rgba(20,4,5,.16)}body.pg-shop #pgrid{padding-bottom:90px}}
 .subcats{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px}
 .subcats button{border:0;background:none;padding:6px 0;font:400 16px/1 var(--body);color:var(--ink);border-bottom:1px solid transparent}
 .subcats button[aria-pressed="true"]{border-bottom-color:var(--ink);font-weight:500}
@@ -575,6 +606,118 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
 .bi .cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(20,4,5,.2)}
 .thanks{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:90;display:grid;grid-template-columns:1fr auto;gap:4px 12px;max-width:520px;margin:0 auto;padding:16px 18px;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 16px 40px rgba(20,4,5,.3)}
 .thanks span{grid-column:1;font-size:14px;opacity:.85}.thanks button{grid-row:1/3;grid-column:2;border:0;background:none;color:#fff;font-size:24px}
+
+body.pg-p dialog.sheet{position:static;display:block;width:100%;max-width:none;height:auto;max-height:none;margin:0;border-radius:0;overflow:visible;background:#fff;inset:auto}
+body.pg-p .sheet .in{height:auto;overflow:visible}
+body.pg-p .sheet .view{top:var(--hdrH,72px);height:calc(100svh - var(--hdrH,72px))}
+body.pg-p .sheet .xs,body.pg-p #sh-eye{display:none}
+.pcrumb{margin:0;padding:calc(var(--hdrH,66px) + 14px) clamp(16px,3vw,40px) 0;font:400 14px/1.4 var(--body);color:var(--ink2)}
+.pcrumb a{color:inherit}
+.sheet:not([data-page]) .pcrumb,.sheet:not([data-page]) .prows{display:none}
+.retline{justify-self:start;font:400 15px/1.3 var(--body);color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
+.prows{min-width:0;grid-column:1/-1;padding:10px clamp(16px,3vw,40px) 60px;display:grid;gap:44px}
+.prows>div{min-width:0}
+.prows h3{margin:0 0 6px;font:400 clamp(26px,3.4vw,40px)/1.1 var(--body);letter-spacing:-.02em}
+.prows .sub{margin:0 0 18px;color:var(--ink2)}
+@media (max-width:760px){
+  body.pg-p .sheet .view{position:relative;top:0;height:auto;aspect-ratio:4/5}
+  body.pg-p .sheet .in{grid-template-columns:minmax(0,1fr)}
+  .pcrumb{padding:calc(var(--hdrH,56px) + 12px) 16px 10px}
+}
+
+html.noscroll{overflow:hidden}
+.pdraw{position:fixed;top:0;right:0;bottom:0;width:min(100%,440px);z-index:80;background:#fff;color:var(--ink);transform:translateX(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(20,4,5,.18)}
+.pdraw.on{transform:none;visibility:visible;transition-delay:0s}
+.pdraw .ptop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;min-height:68px;border-bottom:1px solid var(--line)}
+.pdraw .plogo{height:34px;width:auto}
+.pdraw .rnd{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.pdraw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pdraw .back{display:flex;align-items:center;gap:12px;font:500 16px/1 var(--body);color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
+.pdraw .lv{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 24px 40px;animation:lvIn .26s ease}
+@keyframes lvIn{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}
+.pdraw .big{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;font:500 34px/1.15 var(--body);letter-spacing:-.02em;color:var(--ink);cursor:pointer}
+.pdraw .big.red{color:#B3121B}
+.pdraw .ttl{display:block;width:100%;text-align:left;background:none;border:0;margin:4px 0 12px;padding:0;font:500 32px/1.15 var(--body);letter-spacing:-.02em;color:var(--ink);cursor:pointer}
+.pdraw .grp{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 0;font:600 19px/1.2 var(--body);color:var(--ink);border:0;background:none;cursor:pointer;text-align:left}
+.pdraw .feat{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pdraw .lnk{display:block;width:100%;text-align:left;padding:9px 0;font:400 17px/1.3 var(--body);color:var(--ink2);border:0;background:none;cursor:pointer}
+.pdraw .lv>.lnk{color:var(--ink)}
+.pdraw .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:14px;justify-items:start}
+.pdraw .foot button,.pdraw .foot a{font:400 15px/1.2 var(--body);color:var(--ink2);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.pdraw .foot .loc{margin:6px 0 0;font:400 14px/1.2 var(--body);color:var(--ink2)}
+.pdraw .ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pdraw .ngrid button{display:grid;gap:8px;text-align:left;background:none;border:0;padding:0;font:500 15px/1.2 var(--body);color:var(--ink);cursor:pointer}
+.pdraw .ngrid span{display:block;aspect-ratio:1;border-radius:4px;background-size:cover!important;background-position:center!important}
+
+.ptitle{margin:0;padding:calc(var(--hdrH,66px) + 18px) var(--side) 20px;font:500 clamp(40px,7vw,88px)/1 var(--body);letter-spacing:-.04em}
+.ptitle em{font:italic 400 1em/1 var(--display);color:#8E1B22}
+.shero.h2{min-height:min(70svh,640px)}
+.carbtn{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.carbtn button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.carbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.carfoot .carbtn{margin-top:0}
+.hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hcard{display:grid;gap:8px;align-content:start;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.hcard .ph{display:block;aspect-ratio:4/5;background:var(--bg2);position:relative;overflow:hidden}
+.hcard .ph img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(20,4,5,.25))}
+.hcard b{margin-top:6px;font:500 22px/1.2 var(--body);letter-spacing:-.02em}
+.hcard .t{color:var(--ink2);font:400 16px/1.4 var(--body)}
+.hcard .ul{justify-self:start;font:500 15px/1 var(--body)}
+@media (max-width:760px){
+  .hcards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--side));padding-right:var(--side)}
+  .hcard{scroll-snap-align:start}
+  .shero.h2{min-height:560px}
+}
+
+.vmore{display:grid;justify-items:center;gap:12px;margin:34px 0 10px;text-align:center;color:var(--ink2);font:400 15px/1.3 var(--body)}
+.vmore p{margin:0}
+.vbar{display:block;width:min(240px,60%);height:2px;background:var(--line)}
+.vbar i{display:block;height:100%;background:var(--ink)}
+.sw i[data-sw]{cursor:pointer}
+.sw i.on{box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px var(--ink)}
+.sw em{cursor:pointer}
+
+.pdrw{position:fixed;inset:0;z-index:90;background:#fff;color:var(--ink);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pdrw.on{transform:none}
+@media (min-width:761px){.pdrw{left:auto;width:min(560px,100%);transform:translateX(100%);box-shadow:-20px 0 60px rgba(20,4,5,.18)}.pdrw.on{transform:none}}
+.pdhd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font:500 18px/1.2 var(--body)}
+.pdbd{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px 20px 60px;display:grid;gap:18px;align-content:start;scroll-behavior:smooth}
+.pdbd h4{margin:8px 0 0;font:600 18px/1.2 var(--body)}
+.pdbd ul,.pdbd ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink2)}
+.pdbd p{margin:0;color:var(--ink2)}
+.pdbd .seg{justify-self:start}
+.sghd{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
+.sghd img{width:72px;height:88px;object-fit:contain;background:var(--tile)}
+.sghd b{display:block;margin-bottom:4px}
+.sghd span{color:var(--ink2);font-size:14px}
+.sgt{width:100%;border-collapse:collapse;font:400 15px/1.3 var(--body)}
+.sgt th,.sgt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.sgt thead th{font-weight:600;background:#F4EEE9}
+.drows{border-top:1px solid var(--line)}
+.drow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;font:500 16px/1.2 var(--body);color:var(--ink);cursor:pointer;text-align:left}
+
+.hdrwrap .hdr{transition:transform .28s ease}
+@media (max-width:760px){.hdrwrap.hide .hdr{transform:translateY(-130%)}}
+
+#srch .sugg{display:grid;margin:0 0 14px}
+#srch .sugg button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;font:400 17px/1.25 var(--body);color:var(--ink2);cursor:pointer}
+#srch .sugg b{color:var(--ink);font-weight:600}
+#srch .res.g2{display:grid!important;grid-template-columns:1fr 1fr;gap:14px 12px}
+#srch .res.g2 button{display:grid!important;grid-template-columns:none!important;gap:6px;align-content:start;text-align:left;padding:0!important;border:0!important;background:none}
+#srch .res.g2 img{width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:contain;background:var(--tile)}
+#srch .allres{margin-top:16px}
+.dfor{margin:0;font:400 clamp(30px,3.4vw,42px)/1.05 var(--body);letter-spacing:-.03em}
+.askband{display:grid;gap:8px;justify-items:start;margin-top:18px;padding:22px;background:#F4EEE9;border-radius:6px}
+.askband b{font:600 17px/1.2 var(--body)}
+.askband span{color:var(--ink2)}
+.pc .ph.flip img.f{opacity:0}.pc .ph.flip img.b{opacity:1}
+.pc .ph .dots{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:none;gap:5px}
+.pc .ph .dots i{width:5px;height:5px;border-radius:50%;background:rgba(20,4,5,.25)}
+.pc .ph .dots i.on{background:var(--ink)}
+@media (hover:none){.pc .ph .dots{display:flex}}
+.pc,.pc .info{min-width:0}.pc .sw{flex-wrap:nowrap;overflow:hidden}
+@media (max-width:600px){.pc .sw{gap:4px}.pc .sw i{width:15px;height:15px;flex:none}.pc .sw em{margin-left:0;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -590,24 +733,24 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
 </div>
 
 <div class="promo" id="annc" role="region" aria-label="News">
-  <span class="t" id="annc-t"><span id="annc-w">Launch March 6. The list hears first.</span><button class="ul" type="button" id="annc-a" data-jump="#rsvp">Get on the list</button></span>
+  <span class="t" id="annc-t"><span id="annc-w">The Spring Drop. Official launch March 6.</span><button class="ul" type="button" id="annc-a" data-go="">Shop Now</button></span>
   <button class="x" type="button" id="annc-x" aria-label="Hide the news bar">&times;</button>
 </div>
 
 <div class="hdrwrap">
   <header class="hdr" id="hdr">
-    <button class="ib menu" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="logo" href="#hero" aria-label="Shakara Social Club, to the top"><img src="img/logo-club.png" alt="Shakara Social Club" width="1100" height="564"></a>
+    <a class="logo" href="#hero" aria-label="Shakara Social Club, to the top"><img src="img/logo-club.png" alt="" width="1100" height="564"><span class="wordmark">Shakara Social Club</span></a>
     <nav class="cats" aria-label="Shop">
-      <button type="button" class="hot" data-menu="drop" aria-expanded="false">Drop 01</button>
+      <button type="button" class="hot" data-menu="drop" aria-expanded="false">Spring Drop</button>
       <button type="button" data-menu="women" aria-expanded="false">Women</button>
       <button type="button" data-menu="men" aria-expanded="false">Men</button>
-      <button type="button" data-id="cap">Club Cap</button>
+      <button type="button" data-menu="acc" aria-expanded="false">Accessories</button>
       <button type="button" data-menu="nights" aria-expanded="false">Nights</button>
     </nav>
     <div class="acts">
       <button class="srchbtn" type="button" id="open-search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></button>
       <button class="ib" type="button" id="open-bag" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n" id="bag-n"></span></button>
+      <button class="ib menu" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
 </div>
@@ -618,7 +761,7 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Shakara Social Club">
   <div class="slide on" style="background:radial-gradient(80% 70% at 75% 30%,rgba(245,166,200,.28),transparent 65%),linear-gradient(160deg,#5A1418,#2A0A0C 75%)">
     <img class="wm" src="img/script-logo.png" alt="" aria-hidden="true">
-    <div class="art"><img src="img/cut/w-zip-front.png" alt="" width="900" height="1100"></div>
+    <div class="art"><img src="img/cut/hood-rose-front.png" alt="" width="900" height="1100"></div>
     <div class="cap"><h1>Arrive in <em>Shakara.</em></h1><p>Clothes made to be seen in. Nights made to be remembered.</p><button class="pill w" type="button" data-go="g=women">Shop women</button></div>
   </div>
   <div class="slide" aria-hidden="true" style="background:radial-gradient(70% 60% at 70% 25%,rgba(227,203,143,.3),transparent 65%),linear-gradient(160deg,#8E1B22,#4A0E13 80%)">
@@ -646,7 +789,7 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
   <div class="wrap">
     <div class="head"><h2 class="sh rv" id="col-h">Explore the <em>collections.</em></h2>
       <div class="sw2" role="group" aria-label="Women's or men's" data-for="col"><button type="button" data-v="women" aria-pressed="true">Women's</button><button type="button" data-v="men" aria-pressed="false">Men's</button></div></div>
-    <div class="tiles scroll" id="colTiles"></div>
+    <div class="tiles" id="colTiles" style="--n:4"></div>
   </div>
 </section>
 
@@ -662,7 +805,7 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
     <div class="words">
       <div class="says">
         <div class="say on"><span class="kick">Series 01 · Shakara Airlines</span><h2>Take off.</h2><p>Window seat, first class. The shade goes up.</p></div>
-        <div class="say"><span class="kick">Drop 01 · The City Collection</span><h2>Touch down. Houston.</h2><p>Where the club started. The city lights come on for you.</p></div>
+        <div class="say"><span class="kick">Drop 01 · The City Collection</span><h2>Touch down. Five cities.</h2><p>Every city the club lands in. The lights come on for you.</p></div>
         <div class="say"><span class="kick">Series 02 · Shakara Yacht Club</span><h2>Dock at the yacht club.</h2><p>Deck shoes, sunset, the porthole view.</p></div>
         <div class="say"><span class="kick">Series 03 · The Drink Series</span><h2>Last call.</h2><p>The fruit and the glass. The whole scene, seen through the window.</p></div>
       </div>
@@ -680,13 +823,14 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
     <div class="head"><h2 class="sh rv" id="tr-h">Trending <em>now.</em></h2>
       <div class="arr"><button type="button" id="tr-prev" aria-label="Scroll back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="tr-next" aria-label="Scroll on"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     <div class="prow" id="trow"></div>
-    <button class="pill" type="button" data-go="" style="margin-top:30px">Shop all</button>
+    <button class="pill" type="button" data-go="line=week" style="margin-top:30px">Shop what's new</button>
   </div>
 </section>
 
 <section class="sec" id="colour" aria-labelledby="colour-h" hidden>
   <div class="wrap">
-    <h2 class="sh rv" id="colour-h">Shop by <em>colour.</em></h2>
+    <div class="head"><h2 class="sh rv" id="colour-h">Shop by <em>colour.</em></h2>
+      <div class="sw2" role="group" aria-label="Women's or men's" data-for="colour"><button type="button" data-v="women" aria-pressed="true">Women's</button><button type="button" data-v="men" aria-pressed="false">Men's</button></div></div>
     <div class="tiles" id="colourTiles"></div>
   </div>
 </section>
@@ -731,7 +875,7 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
         <div class="count" aria-label="Time until the official launch" hidden><div><b id="cd-d">0</b><span>Days</span></div><div><b id="cd-h">00</b><span>Hrs</span></div><div><b id="cd-m">00</b><span>Min</span></div><div><b id="cd-s">00</b><span>Sec</span></div></div>
         <button class="pill w" type="button" data-jump="#rsvp">Get on the list</button>
       </div>
-      <div class="inv" aria-hidden="true"><img src="img/logo-club.png" alt="" width="1100" height="564" loading="lazy"><p class="iv">You're invited.</p><p>Official launch<br><b>Saturday, March 6</b></p><p>Houston</p></div>
+      <div class="inv" aria-hidden="true"><img src="img/logo-club.png" alt="" width="1100" height="564" loading="lazy"><p class="iv">You're invited.</p><p>Official launch<br><b>Saturday, March 6</b></p><p>The list hears first</p></div>
     </div>
   </div>
 </section>
@@ -739,7 +883,7 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
 <section class="sec" id="bynight" aria-labelledby="bn-h" hidden>
   <div class="wrap">
     <h2 class="sh rv" id="bn-h">Shop by <em>night.</em></h2>
-    <div class="tiles" id="nightTiles" style="--n:5"></div>
+    <div class="tiles" id="nightTiles" style="--n:6"></div>
   </div>
 </section>
 
@@ -770,9 +914,12 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
   </div>
 </section>
 
+<section class="off" id="xpage"></section>
+<section class="sec off" id="story" aria-live="polite"></section>
+
 <section class="sec" id="shop" aria-labelledby="shop-h">
   <div class="wrap">
-    <p class="crumb">Shop / Drop 01</p>
+    <p class="crumb" id="crumb"><a href="#/">Home</a> / Shop</p>
     <h2 class="big" id="shop-h"><span id="shop-t">Shop all</span><sup id="pcount">9</sup></h2>
     <div class="subcats" id="subcats" role="group" aria-label="Category"></div>
   </div>
@@ -787,14 +934,16 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
   <div class="pgrid" id="pgrid"></div>
 </section>
 
+<section class="sec" id="storycards" aria-labelledby="sc-h"><div class="wrap"><div class="head"><h2 class="sh" id="sc-h">Catch the <em>highlights.</em></h2></div><div class="hcards" id="hcHome"></div></div></section>
+<section class="startband" id="newto" aria-labelledby="nt-h"><div class="wrap"><h2 class="sh" id="nt-h">New to <em>Shakara?</em></h2><p>Made to order in your size and shade. Here is how it works, start to finish.</p><button class="pill" type="button" data-route="/story/new-to-shakara">Start here</button></div></section>
 <section class="sec" id="nights" aria-labelledby="nights-h">
   <div class="wrap cal">
     <div>
       <h2 class="sh rv" id="nights-h">The <em>calendar.</em></h2>
       <p class="lede">Afrohouse, house and culture. Rooftops, lounges and long tables. New dates go up every week as they are booked; the list hears first.</p>
       <div class="evs">
-        <div class="ev"><div class="box"><span>SAT</span><b>06</b><span>MAR</span></div><div><h3>The official launch</h3><p>The shop opens to everyone. Houston. The list gets the details first.</p><button class="ul" type="button" data-jump="#rsvp">RSVP</button></div></div>
-        <div class="ev"><div class="box"><span>FROM MAR</span><b class="wd">TUE</b><span>WEEKLY</span></div><div><h3>Ladies Love Shakara</h3><p>Tuesdays, from March. Her night. Houston venue coming soon.</p><button class="ul" type="button" data-jump="#rsvp">RSVP</button></div></div>
+        <div class="ev"><div class="box"><span>SAT</span><b>06</b><span>MAR</span></div><div><h3>The official launch</h3><p>The shop opens to everyone. The list gets the details first.</p><button class="ul" type="button" data-jump="#rsvp">RSVP</button></div></div>
+        <div class="ev"><div class="box"><span>FROM MAR</span><b class="wd">TUE</b><span>WEEKLY</span></div><div><h3>Ladies Love Shakara</h3><p>Tuesdays, from March. Her night. Venue coming soon.</p><button class="ul" type="button" data-jump="#rsvp">RSVP</button></div></div>
       </div>
     </div>
     <form class="rsvpf" id="rsvp" novalidate aria-labelledby="rsvp-h">
@@ -831,12 +980,13 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
         <button class="pill w" type="button" data-jump="#rsvp" style="color:var(--ink)">Get on the list</button>
         <button type="button" id="fb-open2">Feedback</button></div></details>
     </div>
-    <div class="fbot"><img src="img/logo-club.png" alt="Shakara Social Club" width="1100" height="564" loading="lazy"><span>Shakara Social Club · Shakara Entertainment LLC · Houston first. More cities soon.</span></div>
+    <div class="fbot"><img src="img/logo-club.png" alt="Shakara Social Club" width="1100" height="564" loading="lazy"><span>Shakara Social Club · Shakara Entertainment LLC</span></div>
   </div>
 </footer>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sh-name">
   <button class="x2 xs" id="sh-x" type="button" aria-label="Close">&times;</button>
+  <p class="crumb pcrumb" id="p-crumb"></p>
   <div class="in" id="sh-in">
     <div class="view" id="sh-view">
       <div class="flip" id="sh-flip"><img class="f" id="sh-f" src="img/cut/w-zip-front.png" alt=""><img class="b" id="sh-b" src="img/cut/w-zip-back.png" alt=""></div>
@@ -854,19 +1004,23 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
       <p class="lbl">Colour <b id="sh-col"></b></p>
       <div class="picker" id="sh-picker"></div>
       <p class="shnote" id="sh-shade-note" hidden></p>
-      <div class="lblrow"><p class="lbl">Select size</p><button class="ul" type="button" id="sh-guide">Size guide</button></div>
+      <div class="lblrow"><p class="lbl" id="sh-sizelbl">Select size</p><button class="ul" type="button" id="sh-guide">Size guide</button></div>
       <p class="guide" id="sh-guide-t" hidden>Women's pieces run XS to XL. Unisex tees run S to 3XL with a relaxed fit. Between two sizes? Take the bigger one for a looser fit.</p>
       <div class="sizes" id="sh-sizes" role="group" aria-label="Size"></div>
       <div class="ships"><div><b>Made to order</b><span id="sh-speed">Ships in 3 to 5 weeks</span></div><div id="sh-swap"><b>Size swap</b><span>One free size swap within 14 days</span></div></div>
+      <button class="retline" type="button" data-route="/help/returns">Size swaps and returns &gt;</button>
       <div class="notify" id="sh-notify"><label for="sh-phone">Text me when it drops<input id="sh-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number"></label><button class="pill" type="button" id="sh-notify-go">Text me the drop</button></div>
+      <p class="lovek">Designed for</p><p class="dfor" id="sh-for"></p>
       <p class="lovek">Why you'll love it</p>
       <p class="love" id="sh-love"></p>
-      <details open><summary>Details</summary><ul id="sh-list"></ul></details>
-      <details><summary>Materials and care</summary><p id="sh-care"></p></details>
+      <div class="drows"><button type="button" class="drow" data-dtab="d">Details<span aria-hidden="true">&rsaquo;</span></button><button type="button" class="drow" data-dtab="m">Materials and care<span aria-hidden="true">&rsaquo;</span></button></div>
+      <div hidden><ul id="sh-list"></ul><p id="sh-care"></p></div>
+      <div class="askband"><b>Questions about fit or shade?</b><span>DM us on Instagram or email info@shakarasocialclub.com. We answer within 2 business days.</span><a class="pill" href="https://www.instagram.com/shakara.social.club/" target="_blank" rel="noopener">Message us</a></div>
       <p class="lbl" style="color:var(--ink);font-weight:500">Shop the look</p>
       <div class="more" id="sh-more"></div>
       <div class="buybar"><p class="buymsg" id="sh-msg" role="status"></p><button class="buy" type="button" id="sh-buy">Add to bag</button></div>
     </div>
+    <div class="prows" id="p-rows"></div>
   </div>
 </dialog>
 
@@ -891,10 +1045,14 @@ dialog.sheet::backdrop{background:rgba(20,4,5,.55)}
 <aside class="side" id="fpanel" aria-label="Filter and sort" aria-hidden="true">
   <div class="hd"><h3>Filter &amp; Sort</h3><button class="x2" type="button" id="fp-x" aria-label="Close filters">&times;</button></div>
   <div class="bd">
+    <p class="fh">Sort by</p><div class="sorts" id="fp-sort"><button type="button" data-v="featured">Featured</button><button type="button" data-v="new">New arrivals</button><button type="button" data-v="low">Price: low to high</button><button type="button" data-v="high">Price: high to low</button></div>
     <p class="fh">Shop for</p><div class="seg" id="fp-g"><button type="button" data-v="all">All</button><button type="button" data-v="women">Women</button><button type="button" data-v="men">Men</button></div>
+    <p class="fh">Category</p><div class="chips" id="fp-cat"></div>
     <p class="fh">Colour</p><div class="chips" id="fp-col"></div>
+    <p class="fh">Size</p><div class="chips" id="fp-size"></div>
     <p class="fh">Night</p><div class="chips" id="fp-night"></div>
-    <p class="fh">Sort by</p><div class="sorts" id="fp-sort"><button type="button" data-v="featured">Featured</button><button type="button" data-v="low">Price: low to high</button><button type="button" data-v="high">Price: high to low</button></div>
+    <p class="fh">Collection</p><div class="chips" id="fp-line"></div>
+    <p class="fh">Price</p><div class="chips" id="fp-max"><button class="chip" type="button" data-v="50" aria-pressed="false">Under $50</button><button class="chip" type="button" data-v="100" aria-pressed="false">Under $100</button></div>
   </div>
   <div class="ft" style="grid-template-columns:auto 1fr;align-items:center;gap:18px"><button class="ul" type="button" id="fp-clear">Clear all</button><button class="pill" type="button" id="fp-go">Show results</button></div>
 </aside>
@@ -958,7 +1116,10 @@ const STUDIO = [
    love:"The lounge set: Peach with chocolate trim, with the Ribbed Crop Tank.", care:"Cotton and spandex. Full care details come on the label."},
   {id:"halfzip", name:"Cropped Half Zip", cat:"hoodies", price:"$68", def:"tangerine", line:"Cropped half zip pullover, funnel neck, raglan sleeves. Small script on the chest.",
    list:["Cropped at the waist, rib cuffs and hem","Funnel neck, silver half zip","Small Shakara script on the left chest","Soft brushed fleece"],
-   love:"Cropped at the waist, in every Studio Set shade.", care:"Cotton fleece. Wash cold inside out, tumble dry low."}
+   love:"Pairs with the Studio Sweatpant in the same shade.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"sweatpant", name:"Studio Sweatpant", cat:"pants", price:"$64", def:"tangerine", line:"Straight leg sweatpant, drawstring waist, open hem. Small script on the thigh.",
+   list:["Elastic waist with a drawstring","Straight leg, open hem, no cuff","Two side pockets","Small Shakara script on the upper thigh"],
+   love:"Pairs with the Cropped Half Zip in the same shade.", care:"Cotton fleece. Wash cold inside out, tumble dry low."}
 ].map(p => ({...p, f:`img/cut/colours/${p.id}-${p.def}-front.png`, b:`img/cut/colours/${p.id}-${p.def}-front.png`, eye:"The Studio Set", sizes:WOMENS}));
 const HIS = [
   {id:"rose", name:"Rose Zip Hoodie", cat:"hoodies", g:"women", price:"$98", def:"pearlw", f:"img/cut/hood-rose-front.png", b:"img/cut/hood-rose-back.png", eye:"The Club Hoodies",
@@ -974,7 +1135,78 @@ const HIS = [
    line:"Black golf polo. Houston skyline and putting green printed round the body.", list:["Short sleeve performance polo, three button placket","Houston skyline and golf course print","Shakara Social Club crest on the chest and sleeves","Polyester, moisture wicking"],
    love:"Made for golf days. The photo on it is our own.", care:"Polyester. Wash cold, hang dry."}
 ].map(p => ({...p, sizes: p.g === "women" ? WOMENS : UNISEX}));
-const ALL = [...SET, ...STUDIO, ...HIS, ...CITY, CAP];
+const CLUB = [
+  {id:"boxytee", name:"Club Boxy Tee", cat:"tees", g:"unisex", price:"$45", def:"black", eye:"The Club Basics", line:"Heavyweight boxy tee. Small script on the chest.",
+   list:["Boxy fit, dropped shoulder","Heavyweight cotton jersey","Small Shakara script on the left chest"],
+   love:"The everyday tee in every shade.", care:"Cotton jersey. Wash cold inside out, tumble dry low."},
+  {id:"muscletank", name:"Club Muscle Tank", cat:"tees", g:"unisex", price:"$38", def:"chalk", eye:"The Club Basics", line:"Sleeveless muscle tank, deep armholes. Small script on the chest.",
+   list:["Sleeveless, deep armholes","Cotton jersey","Small Shakara script on the left chest"],
+   love:"Made for hot days and the gym after.", care:"Cotton jersey. Wash cold inside out, tumble dry low."},
+  {id:"racingls", name:"Club Long Sleeve Tee", cat:"tees", g:"unisex", price:"$52", def:"black", eye:"The Club Basics", line:"Long sleeve crew neck tee. Small script on the chest.",
+   list:["Long sleeves, crew neck","Cotton jersey","Small Shakara script on the left chest"],
+   love:"The long sleeve in every shade.", care:"Cotton jersey. Wash cold inside out, tumble dry low."},
+  {id:"knittop", name:"Rib Knit Long Sleeve", cat:"tees", g:"women", price:"$48", def:"blush", eye:"The Club Basics", line:"Fitted rib knit top, scoop neck, long sleeves. Small script on the chest.",
+   list:["Fitted, scoop neck","Long sleeves","Small Shakara script on the left chest","Cotton and spandex rib knit"],
+   love:"Pairs with the Rib Knit Culotte.", care:"Cotton and spandex. Full care details come on the label."},
+  {id:"golfpolo", name:"Club Pique Polo", cat:"shirts", g:"unisex", price:"$59", def:"chalk", eye:"The Club Basics", line:"Short sleeve pique polo, two button placket. Small script on the chest.",
+   list:["Short sleeves, ribbed collar","Two button placket","Small Shakara script on the left chest","Cotton pique"],
+   love:"Golf days and brunch.", care:"Cotton pique. Wash cold, hang dry."},
+  {id:"rugby", name:"Club Rugby", cat:"shirts", g:"unisex", price:"$85", def:"wine", eye:"The Club Basics", line:"Long sleeve rugby shirt, white style collar. Small script on the chest.",
+   list:["Long sleeves, rib cuffs and hem","Collar with a two button placket","Small Shakara script on the left chest","Heavy cotton jersey"],
+   love:"The rugby in every shade.", care:"Cotton jersey. Wash cold inside out, tumble dry low."},
+  {id:"linenshirt", name:"Linen Shirt", cat:"shirts", g:"unisex", price:"$78", def:"chalk", eye:"The Club Basics", line:"Long sleeve linen shirt with a chest pocket. Small script on the pocket.",
+   list:["Long sleeves, button cuffs","Chest pocket","Small Shakara script on the pocket","Linen"],
+   love:"Brunch, owambe and warm nights.", care:"Linen. Wash cold, hang dry, iron warm."},
+  {id:"crewneck", name:"Club Crewneck", cat:"hoodies", g:"unisex", price:"$72", def:"caramel", eye:"The Club Basics", line:"Fleece crewneck sweatshirt. Small script on the chest.",
+   list:["Crew neck, rib cuffs and hem","Soft brushed fleece","Small Shakara script on the left chest"],
+   love:"Pairs with the Club Jogger in the same shade.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"quarterzip", name:"Club Quarter Zip", cat:"hoodies", g:"unisex", price:"$78", def:"chalk", eye:"The Club Basics", line:"Fleece quarter zip pullover. Small script on the chest.",
+   list:["Stand collar, silver quarter zip","Rib cuffs and hem","Small Shakara script on the left chest","Soft brushed fleece"],
+   love:"Golf days and cool mornings.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"raglanhoodie", name:"Raglan Hoodie", cat:"hoodies", g:"unisex", price:"$88", def:"sage", eye:"The Club Basics", line:"Pullover hoodie, raglan sleeves, kangaroo pocket. Script on the chest.",
+   list:["Raglan sleeves, drawstring hood","Kangaroo pocket","Shakara script on the chest","Soft brushed fleece"],
+   love:"The hoodie in every shade.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"overshirt", name:"Utility Overshirt", cat:"jackets", g:"unisex", price:"$95", def:"chocolate", eye:"The Club Jackets", line:"Button front overshirt, two flap chest pockets. Small script on the chest.",
+   list:["Button front, button cuffs","Two flap chest pockets","Small Shakara script above the left pocket","Cotton twill"],
+   love:"Wear it open over a tee.", care:"Cotton twill. Wash cold, hang dry."},
+  {id:"denimjacket", name:"Club Denim Jacket", cat:"jackets", g:"unisex", price:"$140", def:"denim", eye:"The Club Jackets", line:"Button front denim jacket, two flap chest pockets. Small script on the chest.",
+   list:["Button front, button cuffs","Two flap chest pockets, two hand pockets","Small Shakara script above the left pocket","Cotton denim"],
+   love:"Our take on the Denim Shakara Carpenter jacket.", care:"Cotton denim. Wash cold inside out, hang dry."},
+  {id:"racingjacket", name:"Club Racing Jacket", cat:"jackets", g:"unisex", price:"$165", def:"black", eye:"The Club Jackets", line:"Zip front racing jacket, zip cuffs and pockets. Small script on the chest.",
+   list:["Off centre zip front, stand collar","Zip pockets and zip cuffs","Small Shakara script on the left chest","Smooth faux leather"],
+   love:"Club nights.", care:"Faux leather. Wipe clean."},
+  {id:"trackjacket", name:"Club Track Jacket", cat:"jackets", g:"unisex", price:"$85", def:"cobalt", eye:"The Club Jackets", line:"Zip front track jacket. Small script on the chest.",
+   list:["Stand collar, full zip","Rib cuffs and hem","Small Shakara script on the left chest","Smooth tricot"],
+   love:"Pairs with the Club Track Pant in the same shade.", care:"Polyester tricot. Wash cold, hang dry."},
+  {id:"zipjacket", name:"Club Zip Jacket", cat:"jackets", g:"unisex", price:"$90", def:"black", eye:"The Club Jackets", line:"Full zip fleece jacket, stand collar. Small script on the chest.",
+   list:["Stand collar, full zip","Rib cuffs and hem","Small Shakara script on the left chest","Soft brushed fleece"],
+   love:"Pairs with the Club Jogger.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"carpenterpant", name:"Carpenter Pant", cat:"pants", g:"unisex", price:"$88", def:"taupe", eye:"The Club Basics", line:"Loose carpenter pant with cargo pockets. Small script on the hip.",
+   list:["Loose straight leg","Cargo and tool pockets","Small Shakara script below the waistband","Cotton canvas"],
+   love:"Pairs with the Club Denim Jacket.", care:"Cotton canvas. Wash cold inside out, hang dry."},
+  {id:"jogger", name:"Club Jogger", cat:"pants", g:"unisex", price:"$64", def:"black", eye:"The Club Basics", line:"Fleece jogger, drawstring waist, cuffed ankle. Small script on the hip.",
+   list:["Elastic waist with a drawstring","Rib cuff at the ankle","Two side pockets","Small Shakara script on the upper thigh"],
+   love:"Pairs with the Club Crewneck in the same shade.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"trackpant", name:"Club Track Pant", cat:"pants", g:"unisex", price:"$70", def:"cobalt", eye:"The Club Basics", line:"Track pant, drawstring waist. Small script on the hip.",
+   list:["Elastic waist with a drawstring","Two side pockets","Small Shakara script on the upper thigh","Smooth tricot"],
+   love:"Pairs with the Club Track Jacket in the same shade.", care:"Polyester tricot. Wash cold, hang dry."},
+  {id:"leggings", name:"Studio Legging", cat:"active", g:"women", price:"$58", def:"black", eye:"The Studio Set", line:"High waist legging. Small script on the hip.",
+   list:["High rise, wide smooth waistband","Full length","Small Shakara script on the hip","Polyester and spandex, 4-way stretch"],
+   love:"Pairs with the Studio Bra in the same shade.", care:"Polyester and spandex. Full care details come on the label."},
+  {id:"jorts", name:"Club Jorts", cat:"shorts", g:"unisex", price:"$65", def:"denim", eye:"The Club Basics", line:"Five pocket denim shorts, knee length. Small script on the leg.",
+   list:["Five pockets, button and zip fly","Knee length","Small Shakara script near the hem","Cotton denim"],
+   love:"Summer days and the cookout.", care:"Cotton denim. Wash cold inside out, hang dry."},
+  {id:"sweatshorts", name:"Club Sweat Short", cat:"shorts", g:"unisex", price:"$48", def:"chalk", eye:"The Club Basics", line:"Fleece shorts, drawstring waist. Small script on the leg.",
+   list:["Elastic waist with a drawstring","Two side pockets","Small Shakara script near the hem","Soft brushed fleece"],
+   love:"Pairs with the Club Crewneck.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"beanie", name:"Club Beanie", cat:"caps", g:"unisex", price:"$32", def:"chocolate", eye:"The Club Basics", line:"Rib knit cuffed beanie. Script on the cuff.",
+   list:["Rib knit, folded cuff","Shakara script on the cuff","One size"],
+   love:"The beanie in every shade.", care:"Acrylic knit. Hand wash cold, lay flat to dry."},
+  {id:"tote", name:"Club Tote", cat:"bags", g:"unisex", price:"$28", def:"chalk", eye:"The Club Basics", line:"Canvas tote bag. Script on the front.",
+   list:["Heavy cotton canvas","Two long handles","Shakara script on the front"],
+   love:"Carry-on for the club and the airport.", care:"Cotton canvas. Spot clean."}
+].map(p => ({...p, f:`img/cut/colours/${p.id}-${p.def}-front.png`, b:`img/cut/colours/${p.id}-${p.def}-front.png`, sizes: ["caps", "bags"].includes(p.cat) ? ["One size"] : p.g === "women" ? WOMENS : UNISEX}));
+const ALL = [...SET, ...STUDIO, ...HIS, ...CLUB, ...CITY, CAP];
 const BY = Object.fromEntries(ALL.map(p => [p.id, p]));
 const COL = {
   pearlw:{n:"Pearl", c:"#EAE1DD", id:106}, black:{n:"Club Black", c:"#141010", id:101}, chalk:{n:"Chalk", c:"#E0D9C7", id:102}, taupe:{n:"Taupe", c:"#9E7F76", id:103}, caramel:{n:"Caramel", c:"#CD9A62", id:104}, chocolate:{n:"Chocolate", c:"#4B2E27", id:105},
@@ -991,15 +1223,17 @@ const SHADE_GROUPS = [["Neutrals", ["pearlw","black","chalk","taupe","caramel","
   ["Purples and yellows", ["lavender","butter","hilite","marigold","mustard"]], ["Oranges", ["peach","tangerine"]], ["Greens and blues", ["mint","lime","sage","emerald","powder","turquoise","denim","cobalt"]], ["Prints", ["leopard","cheetah","zebra"]]];
 const NIGHTS = [
   {id:"brunch", n:"Brunch", img:"img/cut/w-girly-front.png", bg:"radial-gradient(70% 60% at 30% 20%,#F6C99B,transparent),linear-gradient(160deg,#E8A87C,#B8504A)"},
+  {id:"sundown", n:"Sundown", img:"img/cut/tee-houston-front.png", bg:"radial-gradient(60% 45% at 50% 70%,#FFD08A,transparent),linear-gradient(180deg,#F6A55E,#D9604F 55%,#5A1418)"},
   {id:"owambe", n:"Owambe", img:"img/cut/tee-ikoyi-back.png", bg:"radial-gradient(60% 50% at 70% 25%,#E3CB8F,transparent),linear-gradient(160deg,#C9A04E,#6E1419)"},
   {id:"club", n:"Club Night", img:"img/cut/w-zip-front.png", bg:"radial-gradient(50% 40% at 50% 15%,rgba(245,166,200,.55),transparent),linear-gradient(170deg,#2A0A0C,#5B2338 60%,#140405)"},
   {id:"yacht", n:"Yacht Day", bg:"linear-gradient(180deg,#f39b63,#b6485f 44%,#2a3f6b 45%,#16264a)", sealed:"Shakara Yacht Club is still sealed. The list opens it first."},
   {id:"pilates", n:"Pilates Morning", img:"img/cut/w-pant-front.png", bg:"radial-gradient(60% 50% at 40% 20%,#fff1f4,transparent),linear-gradient(160deg,#F5D7DF,#E8B4C0 55%,#8C6B66)"}
 ];
-const META = {arch:["unisex",["washbrown"],["club","owambe"]], archw:["unisex",["blush"],["club","owambe"]], halfzip:["women",["tangerine"],["pilates","brunch"]], culotteband:["women",["peach"],["brunch","pilates"]], culotte:["women",["peach"],["brunch","pilates"]], rose:["women",["pearlw"],["brunch","club"]], polo:["men",["black"],["brunch"]], bra:["women",["tangerine"],["pilates"]], shorts:["women",["tangerine"],["pilates"]], tank:["women",["peach"],["brunch","pilates"]], zip:["women",["black"],["pilates","club"]], pant:["women",["black"],["club","brunch"]], girly:["women",["pearlw"],["brunch","owambe"]], cap:["unisex",["cream"],["brunch"]]};
+const SUNDOWN = ["linenshirt", "jorts", "tote", "muscletank", "boxytee", "golfpolo", "polo", "sweatshorts", "tank", "culotte", "culotteband", "girly", "houston", "dallas", "hollywood", "berlin", "ikoyi", "cap", "knittop", "rugby"];
+const META = {boxytee:["unisex",["black"],["brunch","club"]], muscletank:["unisex",["chalk"],["brunch","pilates"]], racingls:["unisex",["black"],["brunch","club"]], knittop:["women",["blush"],["brunch","club"]], golfpolo:["unisex",["chalk"],["brunch"]], rugby:["unisex",["wine"],["brunch","owambe"]], linenshirt:["unisex",["chalk"],["brunch","owambe"]], crewneck:["unisex",["caramel"],["brunch","pilates"]], quarterzip:["unisex",["chalk"],["brunch"]], raglanhoodie:["unisex",["sage"],["brunch","club"]], overshirt:["unisex",["chocolate"],["brunch","club"]], denimjacket:["unisex",["denim"],["club","owambe"]], racingjacket:["unisex",["black"],["club"]], trackjacket:["unisex",["cobalt"],["club","brunch"]], zipjacket:["unisex",["black"],["club","pilates"]], carpenterpant:["unisex",["taupe"],["brunch","club"]], jogger:["unisex",["black"],["pilates","brunch"]], trackpant:["unisex",["cobalt"],["club","brunch"]], leggings:["women",["black"],["pilates"]], jorts:["unisex",["denim"],["brunch"]], sweatshorts:["unisex",["chalk"],["pilates","brunch"]], beanie:["unisex",["chocolate"],["club"]], tote:["unisex",["chalk"],["brunch","club"]], arch:["unisex",["washbrown"],["club","owambe"]], archw:["unisex",["blush"],["club","owambe"]], sweatpant:["women",["tangerine"],["pilates","brunch"]], halfzip:["women",["tangerine"],["pilates","brunch"]], culotteband:["women",["peach"],["brunch","pilates"]], culotte:["women",["peach"],["brunch","pilates"]], rose:["women",["pearlw"],["brunch","club"]], polo:["men",["black"],["brunch"]], bra:["women",["tangerine"],["pilates"]], shorts:["women",["tangerine"],["pilates"]], tank:["women",["peach"],["brunch","pilates"]], zip:["women",["black"],["pilates","club"]], pant:["women",["black"],["club","brunch"]], girly:["women",["pearlw"],["brunch","owambe"]], cap:["unisex",["cream"],["brunch"]]};
 ALL.forEach(p => { const m = META[p.id] || ["unisex", ["pearl","black"], ["brunch","owambe","club"]];
-  p.g = m[0]; p.col = m[1]; p.night = m[2]; p.num = parseInt(String(p.price).replace(/\D/g, ""), 10) || 0;
-  p.group = SET.includes(p) ? SET : STUDIO.includes(p) ? STUDIO : HIS.includes(p) ? HIS : CITY.includes(p) ? CITY : [CAP, ...SET]; });
+  p.g = m[0]; p.col = m[1]; p.night = [...m[2], ...(SUNDOWN.includes(p.id) ? ["sundown"] : [])]; p.num = parseInt(String(p.price).replace(/\D/g, ""), 10) || 0;
+  p.group = SET.includes(p) ? SET : STUDIO.includes(p) ? STUDIO : HIS.includes(p) ? HIS : CLUB.includes(p) ? CLUB : CITY.includes(p) ? CITY : [CAP, ...SET]; });
 ALL.forEach(p => { const tee = CITY.includes(p);
   p.groups = tee ? [["Colours", ["pearl", "black"]]] : p === CAP ? [["Colours", ["cream"]]] : SHADE_GROUPS;
   p.shades = p.groups.flatMap(g => g[1]); p.styles = tee ? ["ss", "ls"] : [];
@@ -1009,26 +1243,24 @@ ALL.forEach(p => { const cp = (k, c) => [`img/cut/colours/${k}-${c}-front.png`, 
   if (p.id === "girly") GIRLY_SHADES.forEach(c => { p.pics["|" + c] = cp("girly", c); });
   if (["girly", "zip", "pant"].includes(p.id)) p.pics["|tangerine"] = cp(p.id, "tangerine");
   if (["zip", "pant"].includes(p.id)) ["pearlw", ...GIRLY_SHADES.filter(c => c !== "black")].forEach(c => { p.pics["|" + c] = cp(p.id, c); }); });
-// City tees in Club Black (Garland Dec 29: "The black shirts" showed the white shirt) and the long sleeve (Garland Dec 29: "We also need long sleeve shirts."): chest + back + a tone-on-tone 2027 on the left forearm.
 CITY.forEach(p => { const k = (s, c) => [`img/cut/tee-${p.id}${s}${c}-front.png`, `img/cut/tee-${p.id}${s}${c}-back.png`];
   p.pics["ss|black"] = k("", "-black"); p.pics["ls|pearl"] = k("-ls", ""); p.pics["ls|black"] = k("-ls", "-black"); });
 HIS.forEach(p => { if (p.fixed) { p.groups = [["Colours", [p.fixed]]]; p.shades = [p.fixed]; } });
-// Arch Window Hoodie (Garland Dec 29: "Live now we have Houston so Houston's skyline", "Yes it's all uniform only what's inside the window changes", "Create colorways", "There is a lot of pink Shakara . I do like the pink cursive on brown but the rest would have the color that complements it", "Push the arch"): Washed Brown keeps the pink script; every other shade has a script colour that goes with it.
 BY.arch.groups = [["Washed", ["washbrown"]], ...SHADE_GROUPS.filter(g => g[0] !== "Prints").map(([n, cs]) => [n, cs.filter(c => c !== "pearlw")])]; BY.arch.shades = BY.arch.groups.flatMap(g => g[1]);
 BY.arch.shades.filter(c => c !== "washbrown").forEach(c => { BY.arch.pics["|" + c] = [`img/cut/colours/arch-${c}-front.png`, `img/cut/colours/arch-${c}-back.png`]; });
-// White script on the pink shades, a separate garment (Garland Dec 29: "I'd leave it but also add white variable on separate garment").
 BY.archw.groups = [["Pinks", ["blush", "petal", "hotpink"]]]; BY.archw.shades = BY.archw.groups[0][1];
 BY.archw.shades.forEach(c => { BY.archw.pics["|" + c] = [`img/cut/colours/arch-${c}-whitescript-front.png`, `img/cut/colours/arch-${c}-whitescript-back.png`]; });
 SOLID_KEYS.filter(c => c !== "pearlw").forEach(c => { BY.rose.pics["|" + c] = [`img/cut/colours/rose-${c}-front.png`, `img/cut/colours/rose-${c}-back.png`]; });
 const PRINTS_MADE = ["leopard", "cheetah", "zebra"];
 STUDIO.forEach(p => SOLID_KEYS.forEach(c => { const pic = `img/cut/colours/${p.id}-${c}-front.png`; p.pics["|" + c] = [pic, pic]; }));
+CLUB.forEach(p => { p.groups = SHADE_GROUPS.filter(g => g[0] !== "Prints"); p.shades = p.groups.flatMap(g => g[1]);
+  SOLID_KEYS.forEach(c => { const pic = `img/cut/colours/${p.id}-${c}-front.png`; p.pics["|" + c] = [pic, pic]; }); });
 ALL.forEach(p => PRINTS_MADE.forEach(k => {
   if (["girly", "zip", "pant", "rose"].includes(p.id)) p.pics["|" + k] = [`img/cut/colours/${p.id}-${k}-front.png`, `img/cut/colours/${p.id}-${k}-back.png`];
   else if (STUDIO.includes(p)) { const pic = `img/cut/colours/${p.id}-${k}-front.png`; p.pics["|" + k] = [pic, pic]; }
 }));
 const priceOf = (p, style) => p.num + (TEE_STYLES[style] ? TEE_STYLES[style].add : 0);
 const picOf = (p, style, col) => p.pics[(p.styles.length ? style : "") + "|" + col];
-// Contrast Band Culotte without Club Black (Garland Dec 30, "Yes to all"): the plain black Rib Knit Culotte already covers black.
 BY.culotteband.groups = SHADE_GROUPS.map(([n, cs]) => [n, cs.filter(c => c !== "black")]); BY.culotteband.shades = BY.culotteband.groups.flatMap(g => g[1]); delete BY.culotteband.pics["|black"];
 const firstPic = p => { const k = Object.keys(p.pics)[0].split("|"); return {style: k[0], col: k[1], pic: p.pics[Object.keys(p.pics)[0]]}; };
 const ROOM = {
@@ -1043,7 +1275,7 @@ const ARR_R = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24"><rect class="fill" x="7" y="6" width="3.5" height="12" rx="1"/><rect class="fill" x="13.5" y="6" width="3.5" height="12" rx="1"/></svg>';
 const PLAY = '<svg viewBox="0 0 24 24"><path class="fill" d="M8 5.5v13l11-6.5z"/></svg>';
-function go(sel) { const el = $(sel); if (el && el.tagName === "DETAILS") el.open = true; if (el) el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); }
+function go(sel) { if (curPage !== "home" && $(sel) && $(sel).closest(".off")) { history.pushState(null, "", location.pathname + location.search); route(); } const el = $(sel); if (el && el.tagName === "DETAILS") el.open = true; if (el) el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); }
 let toastT;
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3400); }
 function tile(t) {
@@ -1052,12 +1284,29 @@ function tile(t) {
   return `<button class="tile" type="button" ${at}><span class="ph" style="--bg2:${t.bg || "var(--tile)"}">${imgs}${t.sealed ? '<span class="wax">S</span>' : ""}${t.tag ? `<span class="ttag">${t.tag}</span>` : ""}</span><span class="lb">${t.dot ? `<i style="background:${t.dot}"></i>` : ""}${t.label}</span></button>`;
 }
 let saved = new Set(); try { saved = new Set(JSON.parse(ss.get("ssc-saved") || "[]")); } catch (e) {}
-function pcard(p) {
-  return `<div class="pc"><button class="ph" type="button" data-id="${p.id}" aria-label="${p.name}, ${p.styles.length ? "from " + p.price : p.price}"><img class="f" src="${p.f}" alt="" loading="lazy"><img class="b" src="${p.b}" alt="" loading="lazy"><span class="badge">${p.num ? "Made to order" : "Members first"}</span></button>
-    <div class="info"><span class="sw">${(p.groups.length > 1 ? p.groups.map(g => g[1][0]) : p.shades).map(c => `<i style="background:${COL[c].c}" title="${COL[c].n}"></i>`).join("")}${p.groups.length > 1 ? `<em>+${p.shades.length - p.groups.length}</em>` : ""}</span>
+function pcard(p, col) {
+  col = typeof col === "string" && COL[col] ? col : "";
+  const cp = col && picOf(p, p.styles[0] || "", col), f = cp ? cp[0] : p.f, b = cp ? cp[1] : p.b;
+  return `<div class="pc"><button class="ph" type="button" data-id="${p.id}"${col ? ` data-col="${col}"` : ""} aria-label="${p.name}, ${p.styles.length ? "from " + p.price : p.price}"><img class="f" src="${f}" alt="" loading="lazy"><img class="b" src="${b}" alt="" loading="lazy"><span class="dots" aria-hidden="true"><i class="on"></i><i></i></span><span class="badge">${p.num ? "Made to order" : "Members first"}</span></button>
+    <div class="info"><span class="sw">${(p.groups.length > 1 ? p.groups.map(g => g[1][0]) : p.shades).map(c => `<i style="background:${COL[c].c}" title="${COL[c].n}" data-sw="${c}" role="button" tabindex="0" aria-label="Show ${COL[c].n}"${c === col ? ' class="on"' : ""}></i>`).join("")}${p.groups.length > 1 ? `<em role="button" tabindex="0" aria-label="See all ${p.shades.length} colours">+${p.shades.length - p.groups.length}</em>` : ""}</span>
     <div class="r1"><span class="nm">${p.name}</span><button class="heart" type="button" data-heart="${p.id}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${p.name}">${HEART}</button></div>
-    <div class="r2"><span>${p.shades.length > 1 ? p.shades.length + " colours" : COL[p.col[0]].n}</span><span class="pr">${p.styles.length ? "From " + p.price : p.price}</span></div></div></div>`;
+    <div class="r2"><span>${col ? COL[col].n : p.shades.length > 1 ? p.shades.length + " colours" : COL[p.col[0]].n}</span><span class="pr">${p.styles.length ? "From " + p.price : p.price}</span></div></div></div>`;
 }
+function swatchTap(e) {
+  const i = e.target.closest(".pc .sw [data-sw], .pc .sw em"); if (!i) return; if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; e.preventDefault();
+  const pc = i.closest(".pc"), ph = pc.querySelector(".ph"), p = BY[ph.dataset.id]; if (!p) return;
+  if (i.tagName === "EM") { openSheet(p.id, ph.dataset.col); return; }
+  const c = i.dataset.sw, cp = picOf(p, p.styles[0] || "", c);
+  if (cp) { pc.querySelector("img.f").src = cp[0]; pc.querySelector("img.b").src = cp[1]; }
+  ph.dataset.col = c; const r2 = pc.querySelector(".r2 span"); if (r2) r2.textContent = COL[c].n;
+  pc.querySelectorAll(".sw [data-sw]").forEach(x => x.classList.toggle("on", x === i));
+}
+document.addEventListener("click", swatchTap); document.addEventListener("keydown", swatchTap);
+(() => { let x0 = 0, y0 = 0, ph = null, swiped = false;
+  document.addEventListener("touchstart", e => { ph = e.target.closest(".pc .ph"); if (!ph) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swiped = false; }, {passive:true});
+  document.addEventListener("touchend", e => { if (!ph) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; const on = ph.classList.toggle("flip"); ph.querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === (on ? 1 : 0))); } ph = null; }, {passive:true});
+  document.addEventListener("click", e => { if (swiped && e.target.closest(".pc .ph")) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true); })();
 const intro = $("#intro");
 const seen = ss.get("ssc-intro") === "1"; ss.set("ssc-intro", "1");
 const endIntro = () => { if (intro && intro.isConnected) intro.remove(); };
@@ -1071,31 +1320,31 @@ document.addEventListener("click", e => {
   if (!t || t.closest("#railList")) return;
   if (t.dataset.toast) toast(t.dataset.toast);
   if (t.dataset.go !== undefined) { closeAll(); shopTo(t.dataset.go); }
-  else if (t.dataset.id) { if (!t.closest("#sheet")) closeAll(); openSheet(t.dataset.id); }
+  else if (t.dataset.id) { if (!t.closest("#sheet")) closeAll(); openSheet(t.dataset.id, t.dataset.col); }
   else if (t.dataset.jump) { closeAll(); if (sheet.open) closeSheet(); go(t.dataset.jump); }
 });
-(() => { const T = [["Launch March 6. The list hears first.", "Get on the list", {jump:"#rsvp"}], ["City tees from $59.", "Shop the tees", {go:"cat=city"}], ["Made to order for you.", "How it works", {jump:"#help"}]];
-  const box = $("#annc-t"), a = $("#annc-a"); let k = 0;
-  const set = () => { $("#annc-w").textContent = T[k][0]; a.textContent = T[k][1]; delete a.dataset.go; delete a.dataset.jump; Object.assign(a.dataset, T[k][2]); };
-  if (!reduce) setInterval(() => { box.classList.add("up"); setTimeout(() => { k = (k + 1) % T.length; set(); box.classList.remove("up"); box.classList.add("down");
-    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("down"))); }, 600); }, 5200);
+(() => { const shades = new Set(ALL.flatMap(p => p.shades)).size;
+  $("#annc-w").textContent = `The Spring Drop: ${ALL.length} pieces in ${shades} colours. Official launch March 6.`;
   $("#annc-x").addEventListener("click", () => $("#annc").classList.add("gone"));
 })();
+const NIGHT_LINKS = g => NIGHTS.filter(n => !n.sealed).map(n => [n.n, `go:${g ? "g=" + g + "&" : ""}night=${n.id}`]);
 const MEGA = {
-  drop: {big:[["What's new","go:"],["The City Collection","go:cat=city"],["The Pink Script Set","go:cat=sets"],["The Club Cap","id:cap"],["Shop by colour","jump:#colour"],["Shop by night","jump:#bynight"]],
+  drop: {big:[["The Spring Drop","go:"],["What's new this week","go:line=week"],["Under $50","go:max=50"],["Shop by colour","route:/colours/women"],["The City Collection","go:line=city"],["The Pink Script Set","go:line=pinkset"],["The Studio Set","go:line=studio"]],
     cols:[["Cities", CITY.map(p => [p.city, "id:" + p.id])], ["Sealed series", [["Shakara Airlines","jump:#highlights"],["Shakara Yacht Club","jump:#highlights"],["The Drink Series","jump:#highlights"]]],
-      ["Help", [["Shipping and returns","jump:#help"]]]]},
-  women: {big:[["Shop all women","go:g=women"],["The Pink Script Set","go:cat=sets"],["The Girly Tee","id:girly"],["Shop by colour","jump:#colour"]],
-    cols:[["Clothes", [["Hoodies","go:g=women&cat=hoodies"],["Pants","go:g=women&cat=pants"],["Tees","go:g=women&cat=tees"],["Active","go:g=women&cat=active"],["Sets","go:cat=sets"]]], ["Accessories", [["The Club Cap","id:cap"]]],
-      ["Nights", [["Brunch","go:night=brunch"],["Club Night","go:night=club"],["Pilates Morning","go:night=pilates"],["Owambe","go:night=owambe"]]]]},
-  men: {big:[["Shop all men","go:g=men"],["The City Collection","go:cat=city"],["The Club Cap","id:cap"]],
-    cols:[["Clothes", [["Tees","go:g=men&cat=tees"]]], ["Cities", CITY.map(p => [p.city, "id:" + p.id])], ["Accessories", [["The Club Cap","id:cap"]]]]},
-  nights: {big:[["The calendar","jump:#nights"],["Get on the list","jump:#rsvp"]],
-    cols:[["Shop by night", NIGHTS.map(n => [n.n, n.sealed ? "toast:" + n.sealed : "go:night=" + n.id])], ["The club", [["Shakara Airlines","jump:#highlights"],["Shakara Yacht Club","jump:#highlights"]]]]}
+      ["Help", [["Help Centre","route:/help"],["Shipping","route:/help/shipping"],["Size swaps and returns","route:/help/returns"],["Sizing","route:/help/sizing"],["Get on the list","jump:#rsvp"]]]]},
+  women: {big:[["Women's home","route:/women"],["What's new","go:g=women&line=week"],["Matching sets","go:g=women&cat=sets"],["Shop by colour","route:/colours/women"],["Under $50","go:g=women&max=50"],["The Pink Script Set","go:line=pinkset"],["The Studio Set","go:line=studio"],["The Arch Window","go:line=arch"]],
+    cols:[["Clothes", [["Hoodies","go:g=women&cat=hoodies"],["Jackets","go:g=women&cat=jackets"],["Tees","go:g=women&cat=tees"],["Shirts","go:g=women&cat=shirts"],["Pants","go:g=women&cat=pants"],["Shorts","go:g=women&cat=shorts"],["Active","go:g=women&cat=active"],["Sets","go:g=women&cat=sets"]]],
+      ["Accessories", [["Caps","go:cat=caps"],["Bags","go:cat=bags"]]], ["Nights", NIGHT_LINKS("women")]]},
+  men: {big:[["Men's home","route:/men"],["What's new","go:g=men&line=week"],["Shop by colour","route:/colours/men"],["Under $50","go:g=men&max=50"],["The City Collection","go:line=city"],["The Club Jackets","go:line=jackets"],["The Club Basics","go:g=men&line=basics"],["The Arch Window","go:line=arch"]],
+    cols:[["Clothes", [["Jackets","go:g=men&cat=jackets"],["Hoodies","go:g=men&cat=hoodies"],["Tees","go:g=men&cat=tees"],["Shirts","go:g=men&cat=shirts"],["Pants","go:g=men&cat=pants"],["Shorts","go:g=men&cat=shorts"]]],
+      ["Cities", CITY.map(p => [p.city, "id:" + p.id])], ["Accessories", [["Caps","go:cat=caps"],["Bags","go:cat=bags"]]], ["Nights", NIGHT_LINKS("men")]]},
+  nights: {big:[["The Shakara nights edit","route:/story/nights"],["The calendar","jump:#nights"],["Get on the list","jump:#rsvp"]],
+    cols:[["Shop by night", NIGHTS.map(n => [n.n, n.sealed ? "toast:" + n.sealed : "go:night=" + n.id])], ["The club", [["Shakara Airlines","jump:#highlights"],["Shakara Yacht Club","jump:#highlights"]]]]},
+  acc: {big:[["All accessories","go:line=acc"],["The Club Cap","id:cap"]], cols:[["Accessories", [["Caps","go:cat=caps"],["Bags","go:cat=bags"]]]]}
 };
-const LABEL = {drop:"Drop 01", women:"Women", men:"Men", nights:"Nights"};
+const LABEL = {drop:"Spring Drop", women:"Women", men:"Men", nights:"Nights", acc:"Accessories"};
 const act = s => { const i = s.indexOf(":"), k = s.slice(0, i), v = s.slice(i + 1);
-  return k === "go" ? `data-go="${v}"` : k === "id" ? `data-id="${v}"` : k === "jump" ? `data-jump="${v}"` : `data-toast="${v}"`; };
+  return k === "go" ? `data-go="${v}"` : k === "id" ? `data-id="${v}"` : k === "jump" ? `data-jump="${v}"` : k === "route" ? `data-route="${v}"` : `data-toast="${v}"`; };
 const megaHTML = key => { const m = MEGA[key];
   return `<div class="mbig">${m.big.map(([t, a]) => `<button type="button" ${act(a)}>${t}</button>`).join("")}</div>` +
     m.cols.map(([h, l]) => `<div class="mcol"><p>${h}</p>${l.map(([t, a]) => `<button type="button" ${act(a)}>${t}</button>`).join("")}</div>`).join(""); };
@@ -1115,8 +1364,50 @@ $$(".cats [data-menu]").forEach(b => {
   if (fine) b.addEventListener("pointerenter", () => { clearTimeout(megaT); megaT = setTimeout(() => openMega(b.dataset.menu), 140); });
 });
 if (fine) [hdr, mega].forEach(el => { el.addEventListener("pointerleave", () => { clearTimeout(megaT); megaT = setTimeout(closeMega, 260); }); el.addEventListener("pointerenter", () => { if (megaKey) clearTimeout(megaT); }); });
-$("#menu-btn").addEventListener("click", () => megaKey === "all" ? closeMega() : openMega("all"));
-dim.addEventListener("click", closeMega);
+const pdraw = document.createElement("nav"); pdraw.className = "pdraw"; pdraw.id = "pdraw"; pdraw.setAttribute("aria-label", "Menu"); pdraw.hidden = true; document.body.append(pdraw);
+const TAB_HOME = {drop:"route:/story/spring-drop", women:"route:/women", men:"route:/men", nights:"route:/story/nights", acc:"go:line=acc"};
+const grpHome = (key, h) => ({Clothes: key === "women" || key === "men" ? "go:g=" + key : "", Accessories:"go:line=acc", Cities:"go:line=city", "Shop by night":"route:/story/nights",
+  Nights:"route:/story/nights", Help:"route:/help", "Sealed series":"jump:#highlights", "The club":"route:/help/the-club"})[h] || "";
+const dX = `<button class="rnd" type="button" data-dx aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+const dArrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+const dBack = (lbl, to) => `<button class="back" type="button" data-dl="${to}"><span class="rnd"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>${lbl}</button>`;
+function drawLevel(key, grp) {
+  let top, body;
+  if (!key) {
+    top = `<img src="img/logo-club.png" alt="Shakara Social Club" class="plogo">${dX}`;
+    body = Object.keys(MEGA).map(k => `<button class="big${k === "drop" ? " red" : ""}" type="button" data-dl="${k}">${LABEL[k]}</button>`).join("") +
+      `<div class="foot"><button type="button" data-route="/story/new-to-shakara">New to Shakara?</button><button type="button" data-route="/help">Help</button>` +
+      `<button type="button" data-jump="#rsvp">Get on the list</button><button type="button" data-route="/sitemap">Sitemap</button>` +
+      `<a href="https://www.instagram.com/shakara.social.club/" target="_blank" rel="noopener">Instagram</a><p class="loc">Ships worldwide · USD</p></div>`;
+  } else if (grp == null) {
+    const m = MEGA[key];
+    top = dBack("All", "") + dX;
+    body = `<button class="ttl" type="button" ${act(TAB_HOME[key])}>${LABEL[key]}</button>` +
+      m.cols.map(([h], i) => `<button class="grp" type="button" data-dl="${key}:${i}">${h}${dArrow}</button>`).join("") +
+      `<div class="feat">${m.big.map(([t, a]) => `<button class="lnk" type="button" ${act(a)}>${t}</button>`).join("")}</div>` +
+      `<div class="foot"><button type="button" data-route="/story/new-to-shakara">New to Shakara?</button></div>`;
+  } else {
+    const [h, list] = MEGA[key].cols[grp], home = grpHome(key, h);
+    top = dBack(LABEL[key], key) + dX;
+    body = (home ? `<button class="ttl" type="button" ${act(home)}>${h}</button>` : `<p class="ttl">${h}</p>`) +
+      (/night/i.test(h) ? `<div class="ngrid">${list.map(([t, a]) => { const n = NIGHTS.find(x => x.n === t) || {};
+          return `<button type="button" ${act(a)}><span style="background:${n.bg || "var(--tile)"}"></span>${t}</button>`; }).join("")}</div>`
+        : list.map(([t, a]) => `<button class="lnk" type="button" ${act(a)}>${t}</button>`).join(""));
+  }
+  pdraw.innerHTML = `<div class="ptop">${top}</div><div class="lv">${body}</div>`;
+}
+function openDraw() { closeMega(); drawLevel(""); pdraw.hidden = false; requestAnimationFrame(() => pdraw.classList.add("on")); dim.classList.add("on");
+  $("#menu-btn").setAttribute("aria-expanded", "true"); document.documentElement.classList.add("noscroll"); setTimeout(() => { const x = pdraw.querySelector("[data-dx]"); if (x) x.focus(); }, 60); }
+function closeDraw() { if (pdraw.hidden) return; pdraw.classList.remove("on"); dim.classList.remove("on"); $("#menu-btn").setAttribute("aria-expanded", "false");
+  document.documentElement.classList.remove("noscroll"); setTimeout(() => { if (!pdraw.classList.contains("on")) pdraw.hidden = true; }, 340); }
+pdraw.addEventListener("click", e => {
+  const lv = e.target.closest("[data-dl]"); if (lv) { const [k, g] = lv.dataset.dl.split(":"); drawLevel(k, g === undefined ? null : +g); const f = pdraw.querySelector(".back"); if (f) f.focus(); return; }
+  if (e.target.closest("[data-dx]")) { closeDraw(); return; }
+  if (e.target.closest("[data-go],[data-id],[data-jump],[data-route],[data-toast],a")) closeDraw();
+});
+addEventListener("keydown", e => { if (e.key === "Escape") closeDraw(); });
+$("#menu-btn").addEventListener("click", () => pdraw.hidden ? openDraw() : closeDraw());
+dim.addEventListener("click", () => { closeMega(); closeDraw(); });
 let lastY = scrollY; addEventListener("scroll", () => { if (megaKey && megaKey !== "all" && Math.abs(scrollY - lastY) > 60) closeMega(); if (!megaKey) lastY = scrollY; }, {passive:true});
 (() => { const S = $$("#hero .slide"); let k = 0, play = !reduce, vis = true, T = 0;
   S.forEach((s, i) => s.inert = i !== 0);
@@ -1129,11 +1420,21 @@ let lastY = scrollY; addEventListener("scroll", () => { if (megaKey && megaKey !
   const pb = $("#h-pause"); const label = () => { pb.innerHTML = play ? PAUSE : PLAY; pb.setAttribute("aria-label", play ? "Pause the slides" : "Play the slides"); };
   pb.addEventListener("click", () => { play = !play; label(); loop(); }); label(); loop();
 })();
+const WEEK = Math.floor(((Date.now() - 6 * 36e5) / 864e5 + 3) / 7);
+const spin = (a, k) => a.map((_, i) => a[(i + k) % a.length]);
+const mix = (a, b) => { const o = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) o.push(a[i]); if (b[i]) o.push(b[i]); } return o; };
+const OWN = new Set([...SET, ...CITY, CAP]), SHOWN = new Set();
+const POOL = spin(mix(ALL.filter(p => !OWN.has(p) && p.g === "women"), ALL.filter(p => !OWN.has(p) && p.g !== "women")), WEEK * 5 % Math.max(1, ALL.length - OWN.size));
+const nextPiece = (ok = () => true) => { const p = POOL.find(q => !SHOWN.has(q) && ok(q)) || POOL.find(ok); if (p) SHOWN.add(p); return p; };
+const isW = q => q.g === "women", isM = q => q.g !== "women";
+const heroP = nextPiece(q => isW(q) && q.cat === "hoodies");
+if (heroP) { const im = $("#hero .slide .art img"); im.src = heroP.f; }
+const TREND = []; for (let i = 0; i < 8; i++) { const q = POOL.find(x => !SHOWN.has(x)); if (!q) break; SHOWN.add(q); TREND.push(q); }
 $("#quickTiles").innerHTML = [
-  {label:"Women's", bg:ROOM.blush, imgs:[BY.zip.f], go:"g=women"},
-  {label:"Men's", bg:cityRoom("houston"), imgs:[BY.houston.b], go:"g=men"},
+  {label:"Women's", bg:ROOM.blush, imgs:[(nextPiece(isW) || BY.girly).f], go:"g=women"},
+  {label:"Men's", bg:ROOM.pearl, imgs:[(nextPiece(isM) || BY.houston).f], go:"g=men"},
   {label:"City Tees, from $59", bg:ROOM.pearl, imgs:[BY.dallas.b, BY.houston.b, BY.berlin.b], go:"cat=city"},
-  {label:"The Club Cap", bg:ROOM.cream, imgs:[CAP.f], id:"cap"}
+  {label:"Under $50", bg:ROOM.cream, imgs:[nextPiece(q => q.num && q.num < 50), nextPiece(q => q.num && q.num < 50)].filter(Boolean).map(q => q.f).concat(ALL.some(q => !OWN.has(q) && q.num < 50) ? [] : [CAP.f]), go:"max=50"}
 ].map(tile).join("");
 const SEALED = [
   {label:"Shakara Airlines", bg:ROOM.sealed, sealed:1, tag:"Sealed", toast:"Shakara Airlines is sealed. The list opens it first."},
@@ -1141,30 +1442,44 @@ const SEALED = [
   {label:"The Drink Series", bg:ROOM.wine, sealed:1, tag:"Sealed", toast:"The Drink Series is sealed. The list opens it first."}
 ];
 const COLS = {
-  women: [{label:"The Pink Script Set", bg:ROOM.blush, imgs:[BY.girly.f, BY.zip.f, BY.pant.f], go:"cat=sets"}, {label:"The City Collection", bg:cityRoom("hollywood"), imgs:[BY.hollywood.b], go:"cat=city"},
-    {label:"The Girly Tee", bg:ROOM.pearl, imgs:[BY.girly.b], id:"girly"}, {label:"The Club Cap", bg:ROOM.cream, imgs:[CAP.f], id:"cap"}, ...SEALED],
-  men: [{label:"The City Collection", bg:cityRoom("houston"), imgs:[BY.ikoyi.b, BY.houston.b, BY.berlin.b], go:"cat=city"}, {label:"Houston Tee", bg:cityRoom("dallas"), imgs:[BY.houston.f], id:"houston"},
-    {label:"The Club Cap", bg:ROOM.cream, imgs:[CAP.f], id:"cap"}, ...SEALED]
+  women: [{label:"The Pink Script Set", bg:ROOM.blush, imgs:[BY.girly.f, BY.zip.f, BY.pant.f], go:"cat=sets"}, {label:"The Studio Set", bg:ROOM.blush, imgs:[BY.bra.f, BY.shorts.f], go:"g=women&cat=active"},
+    {label:"The City Collection", bg:cityRoom("hollywood"), imgs:[BY.hollywood.b], go:"cat=city"}, {label:"The Arch Window", bg:ROOM.pearl, imgs:[(BY.archw || BY.arch).f], id:BY.archw ? "archw" : "arch"}],
+  men: [{label:"The City Collection", bg:cityRoom("houston"), imgs:[BY.ikoyi.b, BY.houston.b, BY.berlin.b], go:"cat=city"},
+    BY.racingjacket ? {label:"The Club Jackets", bg:ROOM.pearl, imgs:[BY.racingjacket.f], go:"g=men&cat=jackets"} : {label:"The Club Cap", bg:ROOM.cream, imgs:[CAP.f], id:"cap"},
+    BY.boxytee ? {label:"The Club Basics", bg:ROOM.pearl, imgs:[BY.boxytee.f], go:"g=men&cat=tees"} : {label:"Golf Polo", bg:ROOM.pearl, imgs:[BY.polo.f], id:"polo"},
+    {label:"The Arch Window", bg:ROOM.pearl, imgs:[BY.arch.f], id:"arch"}]
 };
+[BY.bra, BY.shorts, BY.arch, BY.racingjacket].forEach(q => q && SHOWN.add(q));
+const catPic = (gw, cat, fb) => { const q = nextPiece(x => (gw ? isW(x) : isM(x)) && x.cat === cat); return q ? q.f : fb; };
 const CATS = {
-  women: [{label:"Hoodies", bg:ROOM.pearl, imgs:[BY.zip.f], go:"g=women&cat=hoodies"}, {label:"Pants", bg:ROOM.pearl, imgs:[BY.pant.f], go:"g=women&cat=pants"},
-    {label:"Tees", bg:ROOM.pearl, imgs:[BY.girly.f], go:"g=women&cat=tees"}, {label:"Sets", bg:ROOM.blush, imgs:[BY.zip.b, BY.pant.b], go:"cat=sets"}, {label:"Active", bg:ROOM.blush, imgs:[BY.bra.f, BY.shorts.f], go:"g=women&cat=active"}, {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}],
-  men: [{label:"Tees", bg:ROOM.pearl, imgs:[BY.houston.b], go:"g=men&cat=tees"}, {label:"City Tees", bg:cityRoom("berlin"), imgs:[BY.berlin.b, BY.ikoyi.b], go:"cat=city"},
-    {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}]
+  women: [{label:"Hoodies", bg:ROOM.pearl, imgs:[catPic(1, "hoodies", BY.zip.f)], go:"g=women&cat=hoodies"}, {label:"Pants", bg:ROOM.pearl, imgs:[catPic(1, "pants", BY.pant.f)], go:"g=women&cat=pants"},
+    {label:"Tees", bg:ROOM.pearl, imgs:[catPic(1, "tees", BY.girly.f)], go:"g=women&cat=tees"}, {label:"Sets", bg:ROOM.blush, imgs:[BY.zip.b, BY.pant.b], go:"cat=sets"},
+    {label:"Active", bg:ROOM.blush, imgs:[catPic(1, "active", BY.bra.f)], go:"g=women&cat=active"}, {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}],
+  men: [{label:"Jackets", bg:ROOM.pearl, imgs:[catPic(0, "jackets", BY.arch.f)], go:"g=men&cat=jackets"}, {label:"Hoodies", bg:ROOM.pearl, imgs:[catPic(0, "hoodies", BY.arch.f)], go:"g=men&cat=hoodies"},
+    {label:"Tees", bg:ROOM.pearl, imgs:[catPic(0, "tees", BY.houston.b)], go:"g=men&cat=tees"}, {label:"Pants", bg:ROOM.pearl, imgs:[catPic(0, "pants", BY.houston.b)], go:"g=men&cat=pants"},
+    {label:"City Tees", bg:cityRoom("berlin"), imgs:[BY.berlin.b, BY.ikoyi.b], go:"cat=city"}, {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}]
 };
 const drawCols = g => { $("#colTiles").innerHTML = COLS[g].map(tile).join(""); $("#colTiles").scrollLeft = 0; };
 const drawCats = g => { const el = $("#catTiles"); el.style.setProperty("--n", CATS[g].length); el.innerHTML = CATS[g].map(tile).join(""); };
 drawCols("women"); drawCats("women");
 $$(".sw2").forEach(s => s.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   [...s.children].forEach(x => x.setAttribute("aria-pressed", x === b));
-  const box = $(s.dataset.for === "col" ? "#colTiles" : "#catTiles"), draw = () => (s.dataset.for === "col" ? drawCols : drawCats)(b.dataset.v);
+  const k = s.dataset.for, box = $(k === "col" ? "#colTiles" : k === "colour" ? "#colourTiles" : "#catTiles"), draw = () => (k === "col" ? drawCols : k === "colour" ? drawColours : drawCats)(b.dataset.v);
   if (reduce) return draw();
   box.style.opacity = 0; setTimeout(() => { draw(); box.style.opacity = 1; }, 170); }));
-$("#colourTiles").innerHTML = [["black", BY.zip], ["pearl", BY.houston], ["blush", BY.girly], ["cream", CAP]]
-  .map(([c, p]) => tile({label:COL[c].n, dot:COL[c].c, imgs:[p.f], go:"col=" + c})).join("");
-$("#nightTiles").innerHTML = NIGHTS.map(n => tile(n.sealed ? {label:n.n, bg:n.bg, sealed:1, tag:"Sealed", toast:n.sealed, jump:"#highlights"} : {label:n.n, bg:n.bg, imgs:[n.img], go:"night=" + n.id})).join("");
+const colourRow = g => { const out = [];
+  for (const c of spin(["black", "blush", "sage", "cobalt", "butter", "wine", "chalk", "hotpink", "emerald", "caramel", "lavender", "denim", "tangerine", "mint", "red", "taupe"], (WEEK * 2 + (g === "men" ? 5 : 0)) % 16)) {
+    if (out.length >= 6) break;
+    const q = nextPiece(x => (g === "men" ? x.g !== "women" : x.g !== "men") && x.shades.includes(c) && picOf(x, x.styles[0] || "", c));
+    if (q) out.push({label:COL[c].n, dot:COL[c].c, imgs:[picOf(q, q.styles[0] || "", c)[0]], go:`g=${g}&col=${c}`}); }
+  return out; };
+const COLOURS_ROW = {women: colourRow("women"), men: colourRow("men")};
+const drawColours = g => { const el = $("#colourTiles"), t = COLOURS_ROW[g].length ? COLOURS_ROW[g] : [["black", BY.zip], ["pearl", BY.houston], ["blush", BY.girly], ["cream", CAP]].map(([c, p]) => ({label:COL[c].n, dot:COL[c].c, imgs:[p.f], go:"col=" + c}));
+  el.style.setProperty("--n", t.length); el.innerHTML = t.map(tile).join(""); };
+drawColours("women");
+$("#nightTiles").innerHTML = NIGHTS.map(n => tile(n.sealed ? {label:n.n, bg:n.bg, sealed:1, tag:"Sealed", toast:n.sealed, jump:"#highlights"} : {label:n.n, bg:n.bg, imgs:[(nextPiece(q => q.night.includes(n.id)) || {f:n.img}).f], go:"night=" + n.id})).join("");
 const trow = $("#trow");
-trow.innerHTML = [BY.zip, BY.houston, BY.girly, BY.ikoyi, BY.pant, BY.hollywood, CAP, BY.dallas, BY.berlin].map(pcard).join("");
+trow.innerHTML = (TREND.length >= 4 ? TREND : [BY.zip, BY.houston, BY.girly, BY.ikoyi, BY.pant, BY.hollywood, CAP, BY.dallas, BY.berlin]).map(pcard).join("");
 $("#tr-next").addEventListener("click", () => trow.scrollBy({left: trow.clientWidth * .8, behavior: "smooth"}));
 $("#tr-prev").addEventListener("click", () => trow.scrollBy({left: -trow.clientWidth * .8, behavior: "smooth"}));
 ["quick", "collections", "trending", "colour", "cats", "bynight"].forEach(id => { const sec = $("#" + id); if (sec && sec.querySelector(".tiles > *, .prow > *")) sec.hidden = false; });
@@ -1289,16 +1604,25 @@ list.addEventListener("scroll", () => {
   if (RAIL[best] !== railPick) railPanel(RAIL[best]);
 }, {passive:true});
 $$(".env").forEach(env => env.addEventListener("click", () => { const open = env.classList.toggle("open"); env.setAttribute("aria-expanded", open); }));
-const F0 = {g:"all", cat:"", col:"", night:"", sort:"featured"}, F = {...F0};
-const SUB = [["","All"],["hoodies","Hoodies"],["tees","Tees"],["pants","Pants"],["active","Active"],["caps","Caps"],["sets","Sets"],["city","City Collection"]];
+const F0 = {g:"all", cat:"", col:"", size:"", night:"", max:"", line:"", sort:"featured"}, F = {...F0}, FILT = F;
+const WEEK_SET = new Set(POOL.slice(0, 16));
+const LINES = {pinkset:["The Pink Script Set", p => SET.includes(p)], studio:["The Studio Set", p => STUDIO.includes(p) || p.id === "leggings"], city:["The City Collection", p => CITY.includes(p)],
+  basics:["The Club Basics", p => p.eye === "The Club Basics"], jackets:["The Club Jackets", p => p.eye === "The Club Jackets"], arch:["The Arch Window", p => /^arch/.test(p.id)],
+  week:["What's new this week", p => WEEK_SET.has(p) || TREND.includes(p)], acc:["Accessories", p => ["caps", "bags"].includes(p.cat)]};
+const SUB = [["","All"],["hoodies","Hoodies"],["jackets","Jackets"],["tees","Tees"],["shirts","Shirts"],["pants","Pants"],["shorts","Shorts"],["active","Active"],["caps","Caps"],["bags","Bags"],["sets","Sets"],["city","City Collection"]];
 $("#subcats").innerHTML = SUB.map(([v, t]) => `<button type="button" data-c="${v}" aria-pressed="false">${t}</button>`).join("");
 $("#fp-col").innerHTML = Object.entries(COL).filter(([k]) => ALL.some(p => p.col.includes(k))).map(([k, c]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="false"><i style="background:${c.c}"></i>${c.n}</button>`).join("");
+$("#fp-size").innerHTML = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "One size"].map(z => `<button class="chip" type="button" data-v="${z}" aria-pressed="false">${z}</button>`).join("");
+$("#fp-line").innerHTML = Object.entries(LINES).filter(([k]) => k !== "week").map(([k, l]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="false">${l[0]}</button>`).join("");
 $("#fp-night").innerHTML = NIGHTS.map(n => `<button class="chip" type="button" data-v="${n.id}" aria-pressed="false">${n.n}</button>`).join("");
 let bigView = false;
-function shopItems() {
-  const it = ALL.filter(p => (F.g === "men" ? p.g !== "women" : true)
+function shopItems(f) { const F = f || FILT;
+  const it = ALL.filter(p => (F.g === "men" ? p.g !== "women" : F.g === "women" ? p.g !== "men" : true)
+    && (!F.line || (LINES[F.line] && LINES[F.line][1](p)))
     && (!F.cat || (F.cat === "sets" ? (SET.includes(p) || STUDIO.includes(p)) : F.cat === "city" ? CITY.includes(p) : p.cat === F.cat))
-    && (!F.col || p.col.includes(F.col)) && (!F.night || p.night.includes(F.night)));
+    && (!F.col || p.shades.includes(F.col)) && (!F.night || p.night.includes(F.night)) && (!F.max || (p.num && p.num < +F.max)) && (!F.size || p.sizes.includes(F.size)));
+  if (F.sort === "new") it.sort((a, b) => WEEK_SET.has(b) - WEEK_SET.has(a));
+  if (F.sort === "featured") { const ord = new Map([...new Set([...POOL, ...ALL])].map((q, i) => [q, i])); it.sort((a, b) => ord.get(a) - ord.get(b)); }
   if (F.g === "women") it.sort((a, b) => (b.g === "women") - (a.g === "women"));
   if (F.sort === "low") it.sort((a, b) => (a.num || 1e9) - (b.num || 1e9));
   if (F.sort === "high") it.sort((a, b) => b.num - a.num);
@@ -1309,54 +1633,179 @@ const STORY = [
   {bg:"radial-gradient(70% 60% at 70% 25%,rgba(255,236,242,.45),transparent 65%),linear-gradient(160deg,#C77B8F,#7A3A4C 85%)", imgs:[BY.girly.f, BY.zip.f, BY.pant.f], h:"The Pink Script Set.", p:"Three pieces, one script.", b:"Shop the set", go:"cat=sets"}
 ];
 const storyTile = s => `<div class="st" style="--bg2:${s.bg}"><div class="art fan3">${s.imgs.map(i => `<img src="${i}" alt="" loading="lazy">`).join("")}</div><div class="cap"><h3>${s.h}</h3><p>${s.p}</p><button class="pill w" type="button" data-go="${s.go}">${s.b}</button></div></div>`;
+let shopN = 24, shopKey = "";
 function drawShop() {
-  const it = shopItems(), nn = NIGHTS.find(n => n.id === F.night);
+  const it = shopItems(), nn = NIGHTS.find(n => n.id === F.night), key = JSON.stringify(F); if (key !== shopKey) { shopKey = key; shopN = 24; }
   const sealedOn = !!(nn && nn.sealed); $("#sealed").textContent = sealedOn ? nn.sealed : ""; $("#sealed").classList.toggle("on", sealedOn);
-  let cards = it.map(pcard);
-  if (!F.cat && !F.col && !F.night && cards.length > 4) { cards.splice(4, 0, storyTile(STORY[0])); if (cards.length > 8) cards.splice(8, 0, storyTile(STORY[1])); }
+  let cards = it.slice(0, shopN).map(p => pcard(p, F.col));
+  if (!F.cat && !F.col && !F.night && !F.max && !F.line && cards.length > 4) { cards.splice(4, 0, storyTile(STORY[0])); if (cards.length > 8) cards.splice(8, 0, storyTile(STORY[1])); }
   $("#pgrid").innerHTML = cards.join("") || (sealedOn ? "" : `<p class="empty">Nothing here yet. More pieces open with the members.</p>`);
   $("#pgrid").classList.toggle("big", bigView);
-  $("#pcount").textContent = it.length;
-  $("#shop-t").textContent = F.cat ? SUB.find(s => s[0] === F.cat)[1] : F.g === "women" ? "Women's" : F.g === "men" ? "Men's" : "Shop all";
-  $$("#subcats button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === F.cat));
-  $$("#fp-g button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === F.g));
+  if (!$("#vmore")) $("#pgrid").insertAdjacentHTML("afterend", '<div class="vmore" id="vmore"></div>');
+  const k = Math.min(shopN, it.length);
+  $("#vmore").innerHTML = it.length > k ? `<p>Viewing ${k} of ${it.length}</p><span class="vbar"><i style="width:${Math.round(k / it.length * 100)}%"></i></span><button class="pill" type="button" id="vm-go">View more</button>`
+    : it.length > 24 ? `<p>Viewing ${it.length} of ${it.length}</p>` : "";
+  $("#pcount").textContent = `${it.length} piece${it.length === 1 ? "" : "s"}`;
+  const gN = F.g === "women" ? "Women's" : F.g === "men" ? "Men's" : "", catN = F.cat ? SUB.find(s => s[0] === F.cat)[1] : "";
+  const title = F.line ? LINES[F.line][0] : [gN, F.max ? `Under $${F.max}` : "", F.col ? COL[F.col].n : "", nn ? nn.n : "", catN].filter(Boolean).join(" ") + (gN && !F.col && !nn && !catN && !F.max ? " Clothes" : "");
+  $("#shop-t").textContent = title || "Shop all";
+  $("#crumb").innerHTML = `<a href="#/">Home</a>${gN ? ` / <a href="#/${F.g}">${gN}</a>` : ""} / ${title || "Shop all"}`;
+  const base = shopItems({...F, cat: ""});
+  $("#subcats").innerHTML = SUB.filter(([v]) => !v || base.some(p => v === "sets" ? (SET.includes(p) || STUDIO.includes(p)) : v === "city" ? CITY.includes(p) : p.cat === v))
+    .map(([v, t]) => `<button type="button" data-c="${v}" aria-pressed="${v === F.cat}">${t}</button>`).join("");
+  if (curPage === "shop") { const q = new URLSearchParams(Object.entries(F).filter(([k, v]) => v !== F0[k])).toString(); history.replaceState(null, "", "#/shop" + (q ? "?" + q : "")); }
+  $("#fp-cat").innerHTML = SUB.filter(([v]) => v && base.some(p => v === "sets" ? (SET.includes(p) || STUDIO.includes(p)) : v === "city" ? CITY.includes(p) : p.cat === v))
+    .map(([v, t]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${v === F.cat}">${t}</button>`).join("");
+  ["size", "line", "max"].forEach(k => $$(`#fp-${k} button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === F[k])));
+    $$("#fp-g button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === F.g));
   $$("#fp-col button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === F.col));
   $$("#fp-night button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === F.night));
   $$("#fp-sort button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === F.sort));
-  const on = [F.g !== "all" && ["g", F.g === "women" ? "Women" : "Men"], F.col && ["col", COL[F.col].n], F.night && ["night", nn.n], F.sort !== "featured" && ["sort", F.sort === "low" ? "Price: low to high" : "Price: high to low"]].filter(Boolean);
+  const on = [F.g !== "all" && ["g", F.g === "women" ? "Women" : "Men"], F.col && ["col", COL[F.col].n], F.night && ["night", nn.n], F.cat && ["cat", catN], F.size && ["size", "Size " + F.size], F.line && ["line", LINES[F.line][0]], F.max && ["max", "Under $" + F.max],
+    F.sort !== "featured" && ["sort", {low:"Price: low to high", high:"Price: high to low", new:"New arrivals"}[F.sort]]].filter(Boolean);
   $("#fcount").textContent = on.length || "";
   $("#achips").innerHTML = on.map(([k, t]) => `<button class="achip" type="button" data-off="${k}" aria-label="Remove ${t}">${t} <span aria-hidden="true">&times;</span></button>`).join("");
-  $("#fp-go").textContent = `Show ${it.length} result${it.length === 1 ? "" : "s"}`;
+  $("#fp-go").textContent = `View ${it.length} piece${it.length === 1 ? "" : "s"}`;
 }
-function shopTo(q) { Object.assign(F, F0, Object.fromEntries(new URLSearchParams(q || ""))); drawShop(); go("#shop"); }
+function shopTo(q) { const t = "#/shop" + (q ? "?" + q : ""); if (location.hash === t) { route(true); } else location.hash = t; }
 $("#subcats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; F.cat = b.dataset.c; drawShop(); });
 $("#achips").addEventListener("click", e => { const b = e.target.closest("[data-off]"); if (!b) return; F[b.dataset.off] = F0[b.dataset.off]; drawShop(); });
 const pick = (id, key, toggle) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; F[key] = toggle && F[key] === b.dataset.v ? F0[key] : b.dataset.v; drawShop(); });
 pick("#fp-g", "g"); pick("#fp-col", "col", true); pick("#fp-night", "night", true); pick("#fp-sort", "sort");
+pick("#fp-cat", "cat", true); pick("#fp-size", "size", true); pick("#fp-line", "line", true); pick("#fp-max", "max", true);
+document.addEventListener("click", e => { if (e.target.closest("#vm-go")) { shopN += 24; drawShop(); } });
 $("#fp-clear").addEventListener("click", () => { Object.assign(F, F0); drawShop(); });
 $("#v-grid").addEventListener("click", () => { bigView = false; $("#v-grid").setAttribute("aria-pressed", true); $("#v-big").setAttribute("aria-pressed", false); drawShop(); });
 $("#v-big").addEventListener("click", () => { bigView = true; $("#v-big").setAttribute("aria-pressed", true); $("#v-grid").setAttribute("aria-pressed", false); drawShop(); });
 drawShop();
 const scrim = $("#scrim"), drawer = $("#bag"), srch = $("#srch"), fpanel = $("#fpanel");
 function panel(el, on) { el.classList.toggle("on", on); el.setAttribute("aria-hidden", !on); scrim.classList.toggle("on", [drawer, srch, fpanel].some(x => x.classList.contains("on"))); }
-function closeAll() { [drawer, srch, fpanel].forEach(x => panel(x, false)); closeMega(); }
+function closeAll() { [drawer, srch, fpanel].forEach(x => panel(x, false)); closeMega(); closeDraw(); closePdrw(); }
 scrim.addEventListener("click", closeAll);
 $("#open-filter").addEventListener("click", () => { closeMega(); panel(fpanel, true); });
 $("#fp-x").addEventListener("click", () => panel(fpanel, false)); $("#fp-go").addEventListener("click", () => { panel(fpanel, false); go("#shop"); });
 (() => { const inp = $("#srch-in"), res = $("#srch-res");
-  $("#srch-trend").innerHTML = ["Houston tee", "Zip hoodie", "Pink script", "Club cap", "Ikoyi", "Girly tee"].map(w => `<button type="button">${w}</button>`).join("");
+  $("#srch-trend").innerHTML = ["Pink script", "City tee", "Studio set", "Rugby", "Linen shirt", "Club cap"].map(w => `<button type="button">${w}</button>`).join("");
+  res.insertAdjacentHTML("beforebegin", '<div class="sugg" id="srch-sugg"></div>'); const sugg = $("#srch-sugg");
+  const VOCAB = [...new Set([...ALL.map(p => p.name), ...SUB.slice(1).map(x => x[1]), ...Object.values(LINES).map(l => l[0]), ...Object.values(COL).map(c => c.n)])];
+  const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
+  const bold = (t, q) => { const i = t.toLowerCase().indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<b>" + esc(t.slice(i, i + q.length)) + "</b>" + esc(t.slice(i + q.length)); };
+  const goResults = () => { const q = inp.value.trim(); if (!q) return; panel(srch, false); location.hash = "#/search?q=" + encodeURIComponent(q); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); goResults(); } });
+  sugg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; inp.value = b.dataset.w; goResults(); });
+  res.addEventListener("click", e => { if (e.target.closest(".allres")) goResults(); });
   const words = q => q.toLowerCase().split(/\s+/).filter(Boolean);
   const show = () => { const q = words(inp.value.trim());
     const hits = ALL.filter(p => { const hay = [p.name, p.eye, p.line, p.cat, ...p.shades.map(c => COL[c].n)].join(" ").toLowerCase(); return q.every(w => hay.includes(w.replace(/s$/, ""))); });
-    res.innerHTML = hits.map(p => `<button type="button" data-id="${p.id}"><img src="${p.f}" alt="" loading="lazy">${p.name}<span style="color:var(--mute);font-weight:400">${p.styles.length ? "From " + p.price : p.price}</span></button>`).join("") || `<p class="note">No match. Try "tee" or "hoodie".</p>`; };
+    const raw = inp.value.trim().toLowerCase();
+    sugg.innerHTML = raw ? VOCAB.filter(t => t.toLowerCase().includes(raw)).slice(0, 6).map(t => `<button type="button" data-w="${esc(t)}">${bold(t, raw)}</button>`).join("") : "";
+    res.classList.toggle("g2", !!raw); $("#srch-trend").previousElementSibling.hidden = $("#srch-trend").hidden = !!raw;
+    const top = raw ? hits.slice(0, 6) : [];
+    res.innerHTML = !raw ? "" : top.length ? top.map(p => `<button type="button" data-id="${p.id}"><img src="${p.f}" alt="" loading="lazy">${p.name}<span style="color:var(--mute);font-weight:400">${p.styles.length ? "From " + p.price : p.price}</span></button>`).join("") +
+      (hits.length ? `<button class="pill allres" type="button" style="grid-column:1/-1;justify-self:start">See all ${hits.length} result${hits.length === 1 ? "" : "s"}</button>` : "")
+      : `<p class="note" style="grid-column:1/-1">No match. Try "tee" or "hoodie".</p>`; };
   $("#open-search").addEventListener("click", () => { closeMega(); panel(srch, true); show(); setTimeout(() => inp.focus(), 300); });
   $("#srch-x").addEventListener("click", () => panel(srch, false)); inp.addEventListener("input", show);
   $("#srch-trend").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { inp.value = b.textContent; show(); } });
 })();
-const sheet = $("#sheet"), sFlip = $("#sh-flip"), shIn = $("#sh-in"); let rot = 0, picked = "", curP = null, zoom = false, pickedCol = "", pickedStyle = "";
+var curPage = "home";
+const HOME_IDS = ["hero", "quick", "collections", "window", "trending", "colour", "set", "cats", "members", "bynight", "highlights", "storycards", "newto", "nights"];
+let lastSide = "";
+function route(force) {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const xp = (window.XPAGES || []).find(x => x.test(h));
+  const page = xp ? "x" : h.startsWith("/shop") ? "shop" : h.startsWith("/p/") ? "product" : /^\/(women|men|colours\/women|colours\/men)$/.test(h) ? "story" : "home";
+  if (page === "home" && curPage === "home" && !force) return;
+  curPage = page; document.body.classList.toggle("pg-shop", page === "shop");
+  if (page === "shop") { const g0 = new URLSearchParams(h.split("?")[1] || "").get("g"); lastSide = ["men", "women"].includes(g0) ? g0 : lastSide; }
+  if (page === "story") lastSide = /(^|\/)men$/.test(h) ? "men" : "women"; document.body.classList.toggle("pg-p", page === "product");
+  document.documentElement.style.setProperty("--hdrH", (typeof hdr !== "undefined" && hdr ? hdr.offsetTop + hdr.offsetHeight : 66) + "px");
+  if (page !== "product" && sheet.open) { closeSheet(); delete sheet.dataset.page; }
+  HOME_IDS.forEach(id => { const el = $("#" + id); if (el) el.classList.toggle("off", page !== "home"); });
+  $("#shop").classList.toggle("off", page !== "shop"); $("#story").classList.toggle("off", page !== "story"); $("#xpage").classList.toggle("off", page !== "x");
+  document.body.classList.toggle("pg-x", page === "x");
+  if (typeof closeAll === "function") closeAll();
+  if (page === "shop") { Object.assign(F, F0, Object.fromEntries(new URLSearchParams(h.split("?")[1] || ""))); drawShop(); }
+  if (page === "story") drawStory(h.slice(1));
+  if (page === "x") xp.draw(h, $("#xpage"));
+  if (page === "product") { const [pid, qs] = h.slice(3).split("?"), q = new URLSearchParams(qs || ""); if (!BY[pid]) { location.replace("#/"); return; }
+    if (sheet.open && curP && curP.group !== BY[pid].group) closeSheet(); fillSheet(pid, q.get("color"), q.get("sleeve")); }
+  if (page !== "home") window.scrollTo(0, 0);
+  else if (h && h !== "/" && document.getElementById(h)) requestAnimationFrame(() => document.getElementById(h).scrollIntoView());
+}
+addEventListener("hashchange", () => route());
+document.addEventListener("click", e => { const t = e.target.closest("[data-route]"); if (t) { e.preventDefault(); location.hash = "#" + t.dataset.route; } });
+const sideOk = (g, p) => g === "men" ? p.g !== "women" : p.g !== "men";
+function drawStory(key) {
+  const g = key.endsWith("/men") || key === "men" ? "men" : "women", gN = g === "women" ? "Women's" : "Men's";
+  const head = (h, sw) => `<div class="head"><h2 class="sh">${h}</h2>${sw ? `<div class="sw2" role="group" aria-label="Women's or men's"><a class="ul" href="#/${sw}/women" aria-current="${g === "women"}">Women's</a><a class="ul" href="#/${sw}/men" aria-current="${g === "men"}">Men's</a></div>` : ""}</div>`;
+  const used = new Set();
+  const shadeTiles = list => { return list.map(c => { const q = ALL.filter(x => sideOk(g, x) && x.shades.includes(c) && picOf(x, x.styles[0] || "", c)).sort((a, b) => used.has(a) - used.has(b))[0];
+    if (!q) return ""; used.add(q); return tile({label:COL[c].n, dot:COL[c].c, imgs:[picOf(q, q.styles[0] || "", c)[0]], go:`g=${g}&col=${c}`}); }).join(""); };
+  if (key.startsWith("colours")) {
+    $("#story").innerHTML = `<div class="wrap"><p class="crumb"><a href="#/">Home</a> / <a href="#/${g}">${gN}</a> / Shop by colour</p>${head(`${gN} <em>colours.</em>`, "colours")}
+      ${SHADE_GROUPS.map(([name, list]) => { const t = shadeTiles(list); return t ? `<div class="cgroup"><h3>${name}</h3><div class="tiles c2" style="--n:6">${t}</div></div>` : ""; }).join("")}</div>`;
+    return; }
+  const mine = POOL.filter(p => sideOk(g, p)), week = [...mine.filter(p => WEEK_SET.has(p)), ...mine.filter(p => !WEEK_SET.has(p))].slice(0, 8);
+  const pickOf = list => list.filter(Boolean)[WEEK % list.filter(Boolean).length];
+  const hp = g === "women" ? pickOf([BY.halfzip, BY.pant, BY.rose]) : pickOf([BY.racingjacket, BY.arch, BY.denimjacket]);
+  const hp2 = g === "women" ? pickOf([BY.bra, BY.culotte, BY.leggings]) : pickOf([BY.trackjacket, BY.rugby, BY.quarterzip]);
+  const colours = SHADE_GROUPS.flatMap(x => x[1]).filter(c => ALL.some(x => sideOk(g, x) && x.shades.includes(c) && picOf(x, x.styles[0] || "", c)));
+  const nShades = new Set(ALL.flatMap(p => p.shades)).size;
+  const u50 = ALL.filter(p => sideOk(g, p) && p.num && p.num < 50);
+  const u50t = [...new Set(u50.map(p => p.cat))].slice(0, 4).map(c => { const q = u50.filter(p => p.cat === c)[0];
+    return {label:(SUB.filter(x => x[0] === c)[0] || [0, c])[1], bg:ROOM.pearl, imgs:[q.f], go:`g=${g}&cat=${c}&max=50`}; });
+  const car0 = g === "women" ? [...SET, ...STUDIO].filter(p => p && p.num) : [...CITY, ...ALL.filter(p => p.eye === "The Club Jackets")], car = spin(car0, WEEK % Math.max(1, car0.length)).slice(0, 8);
+  const carT = g === "women" ? ["Matching sets, <em>head to toe.</em>", "Shop matching sets", "g=women&cat=sets"] : ["City tees and <em>club jackets.</em>", "Shop the City Collection", "line=city"];
+  const arrows = `<div class="carbtn"><button type="button" data-cp="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-cp="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+  const HL = [{h:"The Shakara nights.", t:"One edit for every night on the calendar.", img:(BY.girly || hp).f, bg:NIGHTS[0].bg, r:"/story/nights"},
+    g === "women" ? {h:"The Studio Set.", t:"Soft rib knit for the morning after.", img:(BY.culotte || BY.bra).f, bg:ROOM.blush, r:"/story/studio"}
+                  : {h:"The City Collection.", t:"Five cities, short or long sleeve.", img:(BY.ikoyi || BY.houston).b, bg:cityRoom("ikoyi"), go:"line=city"},
+    {h:"The Spring Drop.", t:`${ALL.length} pieces in ${nShades} colours. Official launch March 6.`, img:hp2.f, bg:ROOM.pearl, r:"/story/spring-drop"}];
+  const hcard = c => `<button class="hcard" type="button" ${c.r ? `data-route="${c.r}"` : `data-go="${c.go}"`}><span class="ph" style="--bg2:${c.bg}"><img src="${c.img}" alt="" loading="lazy"></span><b>${c.h}</b><span class="t">${c.t}</span><span class="ul">Explore</span></button>`;
+  const heroBg = g === "women" ? "linear-gradient(160deg,#C77B8F,#7A3A4C 85%)" : "linear-gradient(160deg,#5A1418,#2A0A0C 75%)";
+  const hero2Bg = g === "women" ? "linear-gradient(160deg,#E7C9B0,#9C5A48 85%)" : "linear-gradient(160deg,#30343B,#0F1114 80%)";
+  $("#story").innerHTML = `
+    <h1 class="ptitle">Shakara <em>${gN}</em></h1>
+    <div class="shero" style="--bg2:${heroBg}"><img src="${hp.f}" alt="">
+      <div class="cap"><h2 class="sh" style="color:#fff">${g === "women" ? "Made to be <em>seen in.</em>" : "Made for the <em>night shift.</em>"}</h2><p>${g === "women" ? "Every piece, every shade, made to order in your size." : "City tees, club jackets and the basics. Every shade."}</p><button class="pill w" type="button" data-go="g=${g}">Shop all ${gN.toLowerCase()}</button></div></div>
+    <div class="wrap">
+      ${u50t.length ? `<div class="sec">${head(`Under $50. <em>Every shade.</em>`)}<div class="tiles" style="--n:${u50t.length}">${u50t.map(tile).join("")}</div></div>` : ""}
+      <div class="sec car">${head(carT[0])}<div class="prow">${car.map(p => pcard(p)).join("")}</div><div class="carfoot"><button class="pill" type="button" data-go="${carT[2]}">${carT[1]}</button>${arrows}</div></div>
+    </div>
+    <div class="shero h2" style="--bg2:${hero2Bg}"><img src="${hp2.f}" alt="">
+      <div class="cap"><h2 class="sh" style="color:#fff">${g === "women" ? "From the studio <em>to the night.</em>" : "New pieces, <em>every week.</em>"}</h2><p>What's new on the ${gN.toLowerCase()} side this week.</p><button class="pill w" type="button" data-go="g=${g}&line=week">Shop what's new</button></div></div>
+    <div class="wrap">
+      <div class="sec">${head(`Shop popular <em>categories.</em>`)}<div class="tiles" style="--n:${CATS[g].length}">${CATS[g].map(tile).join("")}</div></div>
+      <div class="sec car">${head(`What's new <em>this week.</em>`)}<div class="prow">${week.map(p => pcard(p)).join("")}</div><div class="carfoot"><button class="pill" type="button" data-go="g=${g}&line=week">Shop what's new</button>${arrows}</div></div>
+      <div class="sec">${head(`Explore the <em>collections.</em>`)}<div class="tiles c2" style="--n:4">${COLS[g].map(tile).join("")}</div></div>
+      <div class="sec">${head(`Shop by <em>colour.</em>`)}<div class="tiles" style="--n:6">${shadeTiles(spin(colours, WEEK % Math.max(1, colours.length)).slice(0, 6))}</div><button class="pill" type="button" data-route="/colours/${g}" style="margin-top:30px">See all ${colours.length} colours</button></div>
+      <div class="sec">${head(`Shop by <em>night.</em>`)}<div class="tiles" style="--n:${NIGHTS.length}">${NIGHTS.map(n => tile(n.sealed ? {label:n.n, bg:n.bg, sealed:1, tag:"Sealed", toast:n.sealed, jump:"#highlights"} : {label:n.n, bg:n.bg, imgs:[(ALL.filter(x => sideOk(g, x) && x.night.includes(n.id))[0] || {f:n.img}).f], go:`g=${g}&night=${n.id}`})).join("")}</div></div>
+      <div class="sec">${head(`Catch the <em>highlights.</em>`)}<div class="hcards">${HL.map(hcard).join("")}</div></div>
+    </div>
+    <div class="newband"><h2>New to <em>Shakara?</em></h2><p>Made to order in your size and shade. The list hears about every drop first.</p><button class="pill" type="button" data-route="/story/new-to-shakara">Start here</button></div>`;
+}
+(() => { const n = new Set(ALL.flatMap(p => p.shades)).size, el = $("#hcHome"); if (!el) return;
+  const C = [{h:"The Shakara nights.", t:"One edit for every night on the calendar.", img:(BY.girly || ALL[0]).f, bg:NIGHTS[0].bg, r:"/story/nights"},
+    {h:"The Studio Set.", t:"Soft rib knit for the morning after.", img:(BY.culotte || BY.bra).f, bg:ROOM.blush, r:"/story/studio"},
+    {h:"The Spring Drop.", t:`${ALL.length} pieces in ${n} colours. Official launch March 6.`, img:(BY.racingjacket || ALL[1]).f, bg:ROOM.pearl, r:"/story/spring-drop"}];
+  el.innerHTML = C.map(c => `<button class="hcard" type="button" data-route="${c.r}"><span class="ph" style="--bg2:${c.bg}"><img src="${c.img}" alt="" loading="lazy"></span><b>${c.h}</b><span class="t">${c.t}</span><span class="ul">Explore</span></button>`).join(""); })();
+document.addEventListener("click", e => { const b = e.target.closest("[data-cp]"); if (!b) return; const r = b.closest(".car").querySelector(".prow");
+  r.scrollBy({left: +b.dataset.cp * r.clientWidth * 0.9, behavior: reduce ? "auto" : "smooth"}); });
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", () => route(true)); else setTimeout(() => route(true));
+const sheet = $("#sheet"); document.querySelector("footer").before(sheet); const sFlip = $("#sh-flip"), shIn = $("#sh-in"); let rot = 0, picked = "", curP = null, zoom = false, pickedCol = "", pickedStyle = "";
 const closeSheet = () => { sheet.close ? sheet.close() : sheet.removeAttribute("open"); };
 function turnTo(r) { rot = r; sFlip.style.transition = "transform .6s cubic-bezier(.2,.8,.2,1)"; sFlip.style.transform = `rotateY(${rot}deg)`; setTimeout(() => sFlip.style.transition = "", 620); }
 function openSheet(id, col, style) {
+  const p = BY[id]; if (!p) return;
+  const q = new URLSearchParams(); if (col && COL[col]) q.set("color", col); if (style && TEE_STYLES[style]) q.set("sleeve", style);
+  const h = "#/p/" + id + (String(q) ? "?" + q : "");
+  if (curPage === "product" && sheet.open && curP && curP.group === p.group) { history.replaceState(null, "", h); fillSheet(id, col, style); }
+  else if (location.hash === h) route(true); else location.hash = h;
+}
+const GOES = {hoodies:["pants","shorts","caps","tees"], jackets:["tees","pants","shirts","caps"], tees:["pants","shorts","jackets","caps"], shirts:["pants","shorts","caps"],
+  pants:["tees","hoodies","shirts","jackets"], shorts:["tees","shirts","caps"], active:["active","hoodies","sets"], sets:["active","caps","bags"], caps:["tees","hoodies"], bags:["tees","hoodies"]};
+function fillSheet(id, col, style) {
   const p = BY[id]; if (!p) return; const was = sheet.open && curP && curP.group === p.group;
   curP = p; rot = 0; setZoom(false);
   if (!was || !p.sizes.includes(picked)) picked = "";
@@ -1379,8 +1828,19 @@ function openSheet(id, col, style) {
   showPick();
   $("#sh-notify").classList.remove("on"); $("#sh-msg").textContent = ""; $("#sh-guide-t").hidden = true;
   $("#sh-more").innerHTML = p.group.filter(q => q !== p).map(q => `<button type="button" data-id="${q.id}" aria-label="${q.name}"><img src="${q.f}" alt="" loading="lazy"></button>`).join("");
-  if (!sheet.open) { if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", ""); }
-  if (!was) shIn.scrollTop = 0;
+  const nn = NIGHTS.filter(n => p.night.includes(n.id) && !n.sealed); $("#sh-for").textContent = nn.length ? nn.slice(0, 2).map(n => n.n).join(" and ") : "Every night";
+  sheet.dataset.page = "1"; $("#sh-sizelbl").textContent = picked ? "Size " + picked : "Select size";
+  const side = ["men", "women"].includes(p.g), g = side ? p.g : (lastSide || "women"), gN = g === "men" ? "Men's" : "Women's";
+  $("#p-crumb").innerHTML = `<a href="#/">Home</a> / ${side ? `<a href="#/${g}">${gN}</a>` : `<a href="#/shop">Shop</a>`} / <a href="#/shop?${side ? `g=${g}&` : ""}cat=${p.cat}">${(SUB.find(x => x[0] === p.cat) || [0, p.eye])[1]}</a>`;
+  if (!was) {
+    const seed = [...p.id].reduce((a, c) => a + c.charCodeAt(0), 0), mine0 = ALL.filter(q => q !== p && sideOk(g, q) && q.num), mine = spin(mine0, seed % Math.max(1, mine0.length));
+    const like = [...mine.filter(q => q.cat === p.cat), ...mine.filter(q => q.cat !== p.cat && q.night.some(n => p.night.includes(n)))].slice(0, 8);
+    const pair = (GOES[p.cat] || []).flatMap(c => mine.filter(q => q.cat === c && !like.slice(0, 4).includes(q))).slice(0, 8);
+    const row = (h, sub, list) => list.length ? `<div><h3>${h}</h3><p class="sub">${sub}</p><div class="prow">${list.map(q => pcard(q)).join("")}</div></div>` : "";
+    $("#p-rows").innerHTML = row("You may also like", "More pieces like this one.", like) + row("Goes well with", "Pieces that finish the look.", pair);
+  }
+  if (!sheet.open) { if (sheet.show) sheet.show(); else sheet.setAttribute("open", ""); }
+  if (!was) window.scrollTo(0, 0);
 }
 function showPick() {
   const p = curP, pic = picOf(p, pickedStyle, pickedCol), first = firstPic(p), [f, b] = pic || first.pic, amt = priceOf(p, pickedStyle);
@@ -1390,15 +1850,43 @@ function showPick() {
   note.hidden = !!pic; note.textContent = pic ? "" : `Picture shows ${sty(first.style)}${COL[first.col].n}. Yours is made in ${sty(pickedStyle)}${COL[pickedCol].n}.`;
   $("#sh-price").textContent = p.num ? money(amt) : p.price;
   $("#sh-buy").textContent = p.num ? `Add to bag · ${money(amt)}` : "Notify me at the drop";
-  try { const u = new URL(location.href); u.searchParams.set("p", p.id); u.searchParams.set("color", COL[pickedCol].id);
-    if (p.styles.length) u.searchParams.set("sleeve", pickedStyle); else u.searchParams.delete("sleeve"); history.replaceState(null, "", u); } catch (e) {}
+  try { if (curPage === "product") history.replaceState(null, "", "#/p/" + p.id + "?color=" + pickedCol + (p.styles.length ? "&sleeve=" + pickedStyle : "")); } catch (e) {}
 }
 $("#sh-picker").addEventListener("change", e => { if (e.target.name !== "sh-colour") return; pickedCol = e.target.value; showPick(); });
 $("#sh-styles").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; pickedStyle = b.dataset.v; showPick(); });
-sheet.addEventListener("close", () => { try { const u = new URL(location.href); ["p", "color", "sleeve"].forEach(k => u.searchParams.delete(k)); history.replaceState(null, "", u); } catch (e) {} });
 $("#sh-sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-  [...$("#sh-sizes").children].forEach(x => x.setAttribute("aria-pressed", x === b)); picked = b.textContent; $("#sh-msg").textContent = ""; });
-$("#sh-guide").addEventListener("click", () => { $("#sh-guide-t").hidden = !$("#sh-guide-t").hidden; });
+  [...$("#sh-sizes").children].forEach(x => x.setAttribute("aria-pressed", x === b)); picked = b.textContent; $("#sh-msg").textContent = ""; $("#sh-sizelbl").textContent = "Size " + picked; });
+const pdrw = document.createElement("aside"); pdrw.className = "pdrw"; pdrw.id = "pdrw"; pdrw.hidden = true; pdrw.setAttribute("role", "dialog"); pdrw.setAttribute("aria-modal", "true"); document.body.append(pdrw);
+const SIZE_CHART = {women:{cols:["Bust", "Waist", "Hip"], rows:{XS:[[31, 33], [24, 26], [34, 36]], S:[[33, 35], [26, 28], [36, 38]], M:[[35, 37], [28, 30], [38, 40]], L:[[38, 40], [31, 33], [41, 43]], XL:[[41, 43], [34, 36], [44, 46]]}},
+  unisex:{cols:["Chest", "Waist"], rows:{S:[[34, 36], [28, 30]], M:[[38, 40], [32, 34]], L:[[42, 44], [36, 38]], XL:[[46, 48], [40, 42]], "2XL":[[50, 52], [44, 46]], "3XL":[[54, 56], [48, 50]]}}};
+let sgCm = false, pdrwKind = "";
+function openPdrw(kind, label, html) { pdrwKind = kind; pdrw.setAttribute("aria-label", label);
+  pdrw.innerHTML = `<div class="pdhd"><b>${label}</b><button class="x2" type="button" data-pdx aria-label="Close">&times;</button></div><div class="pdbd">${html}</div>`;
+  pdrw.hidden = false; requestAnimationFrame(() => pdrw.classList.add("on")); document.documentElement.classList.add("noscroll"); pdrw.querySelector("[data-pdx]").focus(); }
+function closePdrw() { if (pdrw.hidden) return; pdrw.classList.remove("on"); document.documentElement.classList.remove("noscroll"); setTimeout(() => { if (!pdrw.classList.contains("on")) pdrw.hidden = true; }, 320); }
+function sizeGuideHTML() { const p = curP; if (p.sizes.length === 1) return `<p>${p.name} comes in one size.</p>`;
+  const w = p.sizes.includes("XS"), set = w ? SIZE_CHART.women : SIZE_CHART.unisex, u = sgCm ? "cm" : "in", cv = n => sgCm ? Math.round(n * 2.54) : n;
+  return `<div class="sghd"><img src="${p.f}" alt=""><div><b>${p.name}</b><span>${w ? "Women's sizes XS to XL." : "Unisex sizes S to 3XL, relaxed fit."} Between two sizes? Take the bigger one for a looser fit.</span></div></div>
+    <div class="seg" role="group" aria-label="Units"><button type="button" data-sgu="in" aria-pressed="${!sgCm}">in</button><button type="button" data-sgu="cm" aria-pressed="${sgCm}">cm</button></div>
+    <table class="sgt"><thead><tr><th>Size</th>${set.cols.map(c => `<th>${c} (${u})</th>`).join("")}</tr></thead><tbody>${p.sizes.filter(z => set.rows[z]).map(z => `<tr><th>${z}</th>${set.rows[z].map(([a, b]) => `<td>${cv(a)} to ${cv(b)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <p>These are body measurements. Measurements of each finished piece come after our sample wash test.</p>
+    <h4>How to measure</h4><ol><li><b>Chest or bust:</b> around the fullest part, tape level under your arms.</li><li><b>Waist:</b> around your natural waist, the narrowest part.</li><li><b>Hip:</b> around the fullest part of your hips, feet together.</li></ol>
+    <p>Still not sure? Email info@shakarasocialclub.com with your usual size and we will help.</p>`; }
+const detailsHTML = tab => `<div class="seg" role="group" aria-label="Sections"><button type="button" data-dt="d" aria-pressed="${tab === "d"}">Details</button><button type="button" data-dt="m" aria-pressed="${tab === "m"}">Materials and care</button></div>
+  <section id="dt-d"><h4>Details</h4><ul>${$("#sh-list").innerHTML}</ul></section><section id="dt-m"><h4>Materials and care</h4><p>${$("#sh-care").innerHTML}</p></section>`;
+$("#sh-guide").addEventListener("click", () => openPdrw("size", "Size guide", sizeGuideHTML()));
+$(".drows").addEventListener("click", e => { const b = e.target.closest("[data-dtab]"); if (!b) return; const t = b.dataset.dtab;
+  openPdrw("details", curP.name, detailsHTML(t)); if (t === "m") requestAnimationFrame(() => { const m = pdrw.querySelector("#dt-m"); if (m) m.scrollIntoView({block:"start"}); }); });
+pdrw.addEventListener("click", e => {
+  if (e.target.closest("[data-pdx]")) { closePdrw(); return; }
+  const u = e.target.closest("[data-sgu]"); if (u) { sgCm = u.dataset.sgu === "cm"; pdrw.querySelector(".pdbd").innerHTML = sizeGuideHTML(); return; }
+  const d = e.target.closest("[data-dt]"); if (d) { pdrw.querySelectorAll("[data-dt]").forEach(x => x.setAttribute("aria-pressed", x === d)); const t = pdrw.querySelector("#dt-" + d.dataset.dt); if (t) t.scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"}); }
+});
+addEventListener("keydown", e => { if (e.key === "Escape") closePdrw(); });
+(() => { const w = $(".hdrwrap"); if (!w) return; let y0 = scrollY;
+  addEventListener("scroll", () => { const y = scrollY, open = !pdraw.hidden || !pdrw.hidden || megaKey;
+    if (open || y < 120) w.classList.remove("hide"); else if (y > y0 + 8) w.classList.add("hide"); else if (y < y0 - 8) w.classList.remove("hide");
+    y0 = y; }, {passive:true}); })();
 const STORE_OPEN = false, CHECKOUT_URL = "";
 function buy() {
   if (!curP.num) { $("#sh-notify").classList.add("on"); $("#sh-notify").scrollIntoView({block: "center", behavior: "smooth"}); setTimeout(() => $("#sh-phone").focus(), 400); return; }
@@ -1466,12 +1954,12 @@ $("#bag-go").addEventListener("click", async () => {
   renderBag();
 });
 const openBag = () => { closeMega(); panel(drawer, true); };
-$("#open-bag").addEventListener("click", openBag); $("#bag-x").addEventListener("click", () => panel(drawer, false));
+$("#open-bag").addEventListener("click", () => { location.hash = "#/bag"; });
 function addToBag(line, fromImg) {
   const same = bag.find(x => lineKey(x) === lineKey(line));
   if (same) same.qty = Math.min(10, same.qty + 1); else bag.push({...line, qty: 1});
   saveBag();
-  const icon = $("#open-bag"), done = () => { renderBag(); icon.classList.remove("bump"); void icon.offsetWidth; icon.classList.add("bump"); closeSheet(); setTimeout(openBag, 120); };
+  const icon = $("#open-bag"), done = () => { renderBag(); icon.classList.remove("bump"); void icon.offsetWidth; icon.classList.add("bump"); if (curPage !== "product") closeSheet(); setTimeout(openBag, 120); };
   if (reduce || !fromImg || !fromImg.animate) { done(); return; }
   const a = fromImg.getBoundingClientRect(), b = icon.getBoundingClientRect(), f = document.createElement("img");
   f.src = fromImg.src; f.className = "flyer"; Object.assign(f.style, {left: a.left + "px", top: a.top + "px", width: a.width + "px", height: a.height + "px"});
@@ -1487,7 +1975,8 @@ try { const u = new URL(location.href);
     t.innerHTML = `<b>Thank you. Your order is in.</b><span>Square emails your receipt. Every piece is made for you and ships in 3 to 5 weeks.</span><button type="button" aria-label="Close">&times;</button>`;
     document.body.append(t); t.querySelector("button").addEventListener("click", () => t.remove()); }
   const pid = u.searchParams.get("p");
-  if (BY[pid]) { const cid = +u.searchParams.get("color"); openSheet(pid, Object.keys(COL).find(k => COL[k].id === cid), u.searchParams.get("sleeve")); }
+  if (BY[pid]) { const cid = +u.searchParams.get("color"), sl = u.searchParams.get("sleeve"); ["p", "color", "sleeve"].forEach(k => u.searchParams.delete(k)); history.replaceState(null, "", u.pathname + u.search + location.hash);
+    openSheet(pid, Object.keys(COL).find(k => COL[k].id === cid), sl); }
 } catch (e) {}
 (() => { const f = $("#fb"); let stars = 0;
   const tog = () => f.classList.toggle("on");
@@ -1505,5 +1994,6 @@ $$(".fcol > summary").forEach(s => s.addEventListener("click", e => { if (wide.m
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"}) : null;
 $$(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 </script>
+<script src="pages.js"></script>
 </body>
 </html>
