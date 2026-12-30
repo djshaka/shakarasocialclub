@@ -964,6 +964,12 @@ const HIS = [
   {id:"rose", name:"Rose Zip Hoodie", cat:"hoodies", g:"women", price:"$98", def:"pearlw", f:"img/cut/hood-rose-front.png", b:"img/cut/hood-rose-back.png", eye:"The Club Hoodies",
    line:"Cream zip hoodie. Rose pink script on the chest, a long-stem rose down each sleeve.", list:["Heavyweight fleece zip hoodie","Rose pink Shakara script across the chest","A long-stem rose down each sleeve","Cotton fleece"],
    love:"The script on the front, a rose on each arm.", care:"Cotton fleece. Wash cold inside out, tumble dry low."},
+  {id:"arch", name:"Arch Window Hoodie", cat:"hoodies", g:"unisex", price:"$110", def:"washbrown", f:"img/cut/hood-arch-front.png", b:"img/cut/hood-arch-houston-back.png", eye:"The Club Hoodies",
+   line:"Washed canvas zip hoodie. Shakara script on the chest, an arch window with the Houston skyline on the back.", list:["Washed cotton canvas zip hoodie, rib cuffs and hem","Shakara script across the chest, coloured to suit each shade (pink on Washed Brown)","Two riveted work pockets","Arch window with the Houston skyline on the back"],
+   love:"Houston in the arch window on the back, the script on the front.", care:"Washed cotton canvas. Wash cold inside out, hang dry."},
+  {id:"archw", name:"Arch Window Hoodie, White Script", cat:"hoodies", g:"unisex", price:"$110", def:"blush", f:"img/cut/colours/arch-blush-whitescript-front.png", b:"img/cut/colours/arch-blush-whitescript-back.png", eye:"The Club Hoodies",
+   line:"Washed canvas zip hoodie in the pinks, with a white Shakara script and the Houston arch window on the back.", list:["Washed cotton canvas zip hoodie, rib cuffs and hem","White Shakara script across the chest","Two riveted work pockets","Arch window with the Houston skyline on the back"],
+   love:"The pink hoodie with the white script.", care:"Washed cotton canvas. Wash cold inside out, hang dry."},
   {id:"polo", name:"Shakara Social Club Golf Polo", cat:"tees", g:"men", price:"$59", def:"black", fixed:"black", f:"img/cut/polo-golf-front.png", b:"img/cut/polo-golf-front.png", eye:"The Club Polo",
    line:"Black golf polo. Houston skyline and putting green printed round the body.", list:["Short sleeve performance polo, three button placket","Houston skyline and golf course print","Shakara Social Club crest on the chest and sleeves","Polyester, moisture wicking"],
    love:"Made for golf days. The photo on it is our own.", care:"Polyester. Wash cold, hang dry."}
@@ -990,7 +996,7 @@ const NIGHTS = [
   {id:"yacht", n:"Yacht Day", bg:"linear-gradient(180deg,#f39b63,#b6485f 44%,#2a3f6b 45%,#16264a)", sealed:"Shakara Yacht Club is still sealed. The list opens it first."},
   {id:"pilates", n:"Pilates Morning", img:"img/cut/w-pant-front.png", bg:"radial-gradient(60% 50% at 40% 20%,#fff1f4,transparent),linear-gradient(160deg,#F5D7DF,#E8B4C0 55%,#8C6B66)"}
 ];
-const META = {halfzip:["women",["tangerine"],["pilates","brunch"]], culotteband:["women",["peach"],["brunch","pilates"]], culotte:["women",["peach"],["brunch","pilates"]], rose:["women",["pearlw"],["brunch","club"]], polo:["men",["black"],["brunch"]], bra:["women",["tangerine"],["pilates"]], shorts:["women",["tangerine"],["pilates"]], tank:["women",["peach"],["brunch","pilates"]], zip:["women",["black"],["pilates","club"]], pant:["women",["black"],["club","brunch"]], girly:["women",["pearlw"],["brunch","owambe"]], cap:["unisex",["cream"],["brunch"]]};
+const META = {arch:["unisex",["washbrown"],["club","owambe"]], archw:["unisex",["blush"],["club","owambe"]], halfzip:["women",["tangerine"],["pilates","brunch"]], culotteband:["women",["peach"],["brunch","pilates"]], culotte:["women",["peach"],["brunch","pilates"]], rose:["women",["pearlw"],["brunch","club"]], polo:["men",["black"],["brunch"]], bra:["women",["tangerine"],["pilates"]], shorts:["women",["tangerine"],["pilates"]], tank:["women",["peach"],["brunch","pilates"]], zip:["women",["black"],["pilates","club"]], pant:["women",["black"],["club","brunch"]], girly:["women",["pearlw"],["brunch","owambe"]], cap:["unisex",["cream"],["brunch"]]};
 ALL.forEach(p => { const m = META[p.id] || ["unisex", ["pearl","black"], ["brunch","owambe","club"]];
   p.g = m[0]; p.col = m[1]; p.night = m[2]; p.num = parseInt(String(p.price).replace(/\D/g, ""), 10) || 0;
   p.group = SET.includes(p) ? SET : STUDIO.includes(p) ? STUDIO : HIS.includes(p) ? HIS : CITY.includes(p) ? CITY : [CAP, ...SET]; });
@@ -1007,6 +1013,12 @@ ALL.forEach(p => { const cp = (k, c) => [`img/cut/colours/${k}-${c}-front.png`, 
 CITY.forEach(p => { const k = (s, c) => [`img/cut/tee-${p.id}${s}${c}-front.png`, `img/cut/tee-${p.id}${s}${c}-back.png`];
   p.pics["ss|black"] = k("", "-black"); p.pics["ls|pearl"] = k("-ls", ""); p.pics["ls|black"] = k("-ls", "-black"); });
 HIS.forEach(p => { if (p.fixed) { p.groups = [["Colours", [p.fixed]]]; p.shades = [p.fixed]; } });
+// Arch Window Hoodie (Garland Dec 29: "Live now we have Houston so Houston's skyline", "Yes it's all uniform only what's inside the window changes", "Create colorways", "There is a lot of pink Shakara . I do like the pink cursive on brown but the rest would have the color that complements it", "Push the arch"): Washed Brown keeps the pink script; every other shade has a script colour that goes with it.
+BY.arch.groups = [["Washed", ["washbrown"]], ...SHADE_GROUPS.filter(g => g[0] !== "Prints").map(([n, cs]) => [n, cs.filter(c => c !== "pearlw")])]; BY.arch.shades = BY.arch.groups.flatMap(g => g[1]);
+BY.arch.shades.filter(c => c !== "washbrown").forEach(c => { BY.arch.pics["|" + c] = [`img/cut/colours/arch-${c}-front.png`, `img/cut/colours/arch-${c}-back.png`]; });
+// White script on the pink shades, a separate garment (Garland Dec 29: "I'd leave it but also add white variable on separate garment").
+BY.archw.groups = [["Pinks", ["blush", "petal", "hotpink"]]]; BY.archw.shades = BY.archw.groups[0][1];
+BY.archw.shades.forEach(c => { BY.archw.pics["|" + c] = [`img/cut/colours/arch-${c}-whitescript-front.png`, `img/cut/colours/arch-${c}-whitescript-back.png`]; });
 SOLID_KEYS.filter(c => c !== "pearlw").forEach(c => { BY.rose.pics["|" + c] = [`img/cut/colours/rose-${c}-front.png`, `img/cut/colours/rose-${c}-back.png`]; });
 const PRINTS_MADE = ["leopard", "cheetah", "zebra"];
 STUDIO.forEach(p => SOLID_KEYS.forEach(c => { const pic = `img/cut/colours/${p.id}-${c}-front.png`; p.pics["|" + c] = [pic, pic]; }));
