@@ -9,6 +9,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png?v=2">
+<link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#140405">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,6 +154,13 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(rgba(20,4,5,0),rgba(20,4,5,.6));z-index:2;pointer-events:none}
 .cap p{margin:14px 0 28px;font:400 clamp(17px,2.3vw,28px)/1.3 var(--body);letter-spacing:-.02em;opacity:.94;max-width:34ch}
 .slide.on .cap{animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) .25s both}
+
+.cap em{font-weight:600;color:#F6DC95}
+@media (max-width:760px){
+  .slide::after{height:66%;background:linear-gradient(rgba(20,4,5,0),rgba(20,4,5,.86) 42%,rgba(20,4,5,.94))}
+  .cap h1,.cap h2{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .cap p{opacity:1;font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+}
 .hctl{position:absolute;right:var(--side);bottom:clamp(36px,7vh,72px);z-index:4;display:flex;gap:10px;align-items:center}
 @media (max-width:760px){
   .hero{height:calc(100svh - 36px);min-height:640px}
@@ -236,6 +244,8 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .fcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:brightness(var(--lit,1))}
 .fcard .face.b{transform:rotateY(180deg)}
 .fcard img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+
+.fcard .shine{display:none!important}
 .fcard .shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(100deg,transparent calc(var(--sx,50%) - 20%),rgba(255,255,255,.24) var(--sx,50%),transparent calc(var(--sx,50%) + 20%));
   -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 .fcard .floor{position:absolute;left:8%;right:8%;bottom:-16px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);transform:scaleX(var(--fw,1))}
@@ -765,13 +775,13 @@ html.noscroll{overflow:hidden}
     <div class="art"><img src="img/cut/hood-rose-front.png" alt="" width="900" height="1100"></div>
     <div class="cap"><h1>Arrive in <em>Shakara.</em></h1><p>Clothes made to be seen in. Nights made to be remembered.</p><button class="pill w" type="button" data-go="g=women">Shop women</button></div>
   </div>
-  <div class="slide" aria-hidden="true" style="background:radial-gradient(70% 60% at 70% 25%,rgba(227,203,143,.3),transparent 65%),linear-gradient(160deg,#8E1B22,#4A0E13 80%)">
-    <div class="art fan3"><img src="img/cut/tee-dallas-back.png" alt="" loading="lazy"><img src="img/cut/tee-houston-back.png" alt="" loading="lazy"><img src="img/cut/tee-hollywood-back.png" alt="" loading="lazy"></div>
-    <div class="cap"><h2>Drop 01. <em>Five cities.</em></h2><p>Houston, Dallas, Hollywood, Berlin, Ikoyi. Short sleeve $59, long sleeve $69.</p><button class="pill w" type="button" data-go="cat=city">Shop the tees</button></div>
-  </div>
   <div class="slide" aria-hidden="true" style="background:radial-gradient(70% 60% at 70% 25%,rgba(255,236,242,.45),transparent 65%),linear-gradient(160deg,#C77B8F,#7A3A4C 85%)">
     <div class="art fan3"><img src="img/cut/w-girly-back.png" alt="" loading="lazy"><img src="img/cut/w-zip-back.png" alt="" loading="lazy"><img src="img/cut/w-pant-back.png" alt="" loading="lazy"></div>
     <div class="cap"><h2>The Pink <em>Script Set.</em></h2><p>Zip hoodie, flared pant, girly tee. The script runs across all three.</p><button class="pill w" type="button" data-go="cat=sets">Shop the set</button></div>
+  </div>
+  <div class="slide" aria-hidden="true" style="background:radial-gradient(70% 60% at 70% 25%,rgba(227,203,143,.3),transparent 65%),linear-gradient(160deg,#8E1B22,#4A0E13 80%)">
+    <div class="art fan3"><img src="img/cut/tee-dallas-back.png" alt="" loading="lazy"><img src="img/cut/tee-houston-back.png" alt="" loading="lazy"><img src="img/cut/tee-hollywood-back.png" alt="" loading="lazy"></div>
+    <div class="cap"><h2>Drop 01. <em>Five cities.</em></h2><p>Houston, Dallas, Hollywood, Berlin, Ikoyi. Short sleeve $59, long sleeve $69.</p><button class="pill w" type="button" data-go="cat=city">Shop the tees</button></div>
   </div>
   <div class="hctl">
     <button class="cb" type="button" id="h-pause" aria-label="Pause the slides"><svg viewBox="0 0 24 24"><rect class="fill" x="7" y="6" width="3.5" height="12" rx="1"/><rect class="fill" x="13.5" y="6" width="3.5" height="12" rx="1"/></svg></button>
@@ -1425,7 +1435,12 @@ const WEEK = Math.floor(((Date.now() - 6 * 36e5) / 864e5 + 3) / 7);
 const spin = (a, k) => a.map((_, i) => a[(i + k) % a.length]);
 const mix = (a, b) => { const o = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) o.push(a[i]); if (b[i]) o.push(b[i]); } return o; };
 const OWN = new Set([...SET, ...CITY, CAP]), SHOWN = new Set();
-const POOL = spin(mix(ALL.filter(p => !OWN.has(p) && p.g === "women"), ALL.filter(p => !OWN.has(p) && p.g !== "women")), WEEK * 5 % Math.max(1, ALL.length - OWN.size));
+const FIT = new Set(["bra", "shorts", "tank", "leggings", "culotte", "culotteband", "knittop", "halfzip", "zip", "pant", "girly"]);
+const isFit = p => FIT.has(p.id);
+const mix3 = (w, m) => { const o = []; let i = 0, j = 0; while (i < w.length || j < m.length) { for (let k = 0; k < 3 && i < w.length; k++) o.push(w[i++]); if (j < m.length) o.push(m[j++]); } return o; };
+const W0 = ALL.filter(p => !OWN.has(p) && p.g === "women"), M0 = ALL.filter(p => !OWN.has(p) && p.g !== "women");
+const WF = W0.filter(isFit), WR = W0.filter(p => !isFit(p));
+const POOL = mix3(spin(WF, WEEK % Math.max(1, WF.length)).concat(spin(WR, WEEK % Math.max(1, WR.length))), spin(M0, WEEK * 5 % Math.max(1, M0.length)));
 const nextPiece = (ok = () => true) => { const p = POOL.find(q => !SHOWN.has(q) && ok(q)) || POOL.find(ok); if (p) SHOWN.add(p); return p; };
 const isW = q => q.g === "women", isM = q => q.g !== "women";
 const heroP = nextPiece(q => isW(q) && q.cat === "hoodies");
@@ -1452,12 +1467,16 @@ const COLS = {
 };
 [BY.bra, BY.shorts, BY.arch, BY.racingjacket].forEach(q => q && SHOWN.add(q));
 const catPic = (gw, cat, fb) => { const q = nextPiece(x => (gw ? isW(x) : isM(x)) && x.cat === cat); return q ? q.f : fb; };
+const sidePic = (g, cat, shade, fb) => { const q = ALL.find(x => (g === "men" ? x.g !== "women" : x.g !== "men") && x.cat === cat && x.shades.includes(shade) && picOf(x, x.styles[0] || "", shade)); return q ? picOf(q, q.styles[0] || "", shade)[0] : fb; };
 const CATS = {
-  women: [{label:"Hoodies", bg:ROOM.pearl, imgs:[catPic(1, "hoodies", BY.zip.f)], go:"g=women&cat=hoodies"}, {label:"Pants", bg:ROOM.pearl, imgs:[catPic(1, "pants", BY.pant.f)], go:"g=women&cat=pants"},
-    {label:"Tees", bg:ROOM.pearl, imgs:[catPic(1, "tees", BY.girly.f)], go:"g=women&cat=tees"}, {label:"Sets", bg:ROOM.blush, imgs:[BY.zip.b, BY.pant.b], go:"cat=sets"},
-    {label:"Active", bg:ROOM.blush, imgs:[catPic(1, "active", BY.bra.f)], go:"g=women&cat=active"}, {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}],
-  men: [{label:"Jackets", bg:ROOM.pearl, imgs:[catPic(0, "jackets", BY.arch.f)], go:"g=men&cat=jackets"}, {label:"Hoodies", bg:ROOM.pearl, imgs:[catPic(0, "hoodies", BY.arch.f)], go:"g=men&cat=hoodies"},
-    {label:"Tees", bg:ROOM.pearl, imgs:[catPic(0, "tees", BY.houston.b)], go:"g=men&cat=tees"}, {label:"Pants", bg:ROOM.pearl, imgs:[catPic(0, "pants", BY.houston.b)], go:"g=men&cat=pants"},
+  women: [{label:"Sets", bg:ROOM.blush, imgs:[BY.zip.b, BY.pant.b], go:"cat=sets"}, {label:"Active", bg:ROOM.blush, imgs:[sidePic("women", "active", "hotpink", BY.bra.f)], go:"g=women&cat=active"},
+    {label:"Leggings", bg:ROOM.pearl, imgs:[BY.leggings ? (picOf(BY.leggings, BY.leggings.styles[0] || "", "black") || [BY.leggings.f])[0] : BY.pant.f], id:BY.leggings ? "leggings" : "pant"},
+    {label:"Biker Shorts", bg:ROOM.pearl, imgs:[(picOf(BY.shorts, BY.shorts.styles[0] || "", "blush") || [BY.shorts.f])[0]], id:"shorts"},
+    {label:"Tops", bg:ROOM.pearl, imgs:[sidePic("women", "tees", "lavender", BY.girly.f)], go:"g=women&cat=tees"}, {label:"Pants", bg:ROOM.pearl, imgs:[BY.pant.f], go:"g=women&cat=pants"},
+    {label:"Hoodies", bg:ROOM.pearl, imgs:[sidePic("women", "hoodies", "blush", BY.zip.f)], go:"g=women&cat=hoodies"}, {label:"Jackets", bg:ROOM.pearl, imgs:[sidePic("women", "jackets", "blush", (BY.racingjacket || BY.arch).f)], go:"g=women&cat=jackets"}],
+  men: [{label:"Jackets", bg:ROOM.pearl, imgs:[sidePic("men", "jackets", "black", BY.arch.f)], go:"g=men&cat=jackets"}, {label:"Hoodies", bg:ROOM.pearl, imgs:[sidePic("men", "hoodies", "black", BY.arch.f)], go:"g=men&cat=hoodies"},
+    {label:"Tees", bg:ROOM.pearl, imgs:[BY.boxytee ? (picOf(BY.boxytee, BY.boxytee.styles[0] || "", "black") || [BY.boxytee.f])[0] : BY.houston.b], go:"g=men&cat=tees"}, {label:"Polos & Shirts", bg:ROOM.pearl, imgs:[sidePic("men", "shirts", "navy", BY.polo.f)], go:"g=men&cat=shirts"},
+    {label:"Pants", bg:ROOM.pearl, imgs:[sidePic("men", "pants", "taupe", BY.houston.b)], go:"g=men&cat=pants"}, {label:"Shorts", bg:ROOM.pearl, imgs:[sidePic("men", "shorts", "black", BY.shorts.f)], go:"g=men&cat=shorts"},
     {label:"City Tees", bg:cityRoom("berlin"), imgs:[BY.berlin.b, BY.ikoyi.b], go:"cat=city"}, {label:"Caps", bg:ROOM.pearl, imgs:[CAP.f], go:"cat=caps"}]
 };
 const drawCols = g => { $("#colTiles").innerHTML = COLS[g].map(tile).join(""); $("#colTiles").scrollLeft = 0; };
@@ -1468,11 +1487,17 @@ $$(".sw2").forEach(s => s.addEventListener("click", e => { const b = e.target.cl
   const k = s.dataset.for, box = $(k === "col" ? "#colTiles" : k === "colour" ? "#colourTiles" : "#catTiles"), draw = () => (k === "col" ? drawCols : k === "colour" ? drawColours : drawCats)(b.dataset.v);
   if (reduce) return draw();
   box.style.opacity = 0; setTimeout(() => { draw(); box.style.opacity = 1; }, 170); }));
-const colourRow = g => { const out = [];
-  for (const c of spin(["black", "blush", "sage", "cobalt", "butter", "wine", "chalk", "hotpink", "emerald", "caramel", "lavender", "denim", "tangerine", "mint", "red", "taupe"], (WEEK * 2 + (g === "men" ? 5 : 0)) % 16)) {
+const COLOUR_ORDER = {women:["blush", "hotpink", "petal", "lavender", "peach", "fuchsia", "butter", "mint", "powder", "black", "chalk", "wine", "caramel", "sage", "cheetah", "leopard"],
+  men:["black", "navy", "chalk", "taupe", "chocolate", "caramel", "emerald", "sage", "cobalt", "denim", "wine", "red", "washbrown", "mustard"]};
+const colourRow = g => { const out = [], cats = {}, used = new Set(), list = COLOUR_ORDER[g], lead = g === "women" ? 4 : 0;
+  const PRI = g === "women" ? {active:0, tees:1, pants:2, shorts:2, hoodies:3} : {};
+  const order = list.slice(0, lead).concat(spin(list.slice(lead), (WEEK * 2 + (g === "men" ? 5 : 0)) % (list.length - lead)));
+  for (const c of order) {
     if (out.length >= 6) break;
-    const q = nextPiece(x => (g === "men" ? x.g !== "women" : x.g !== "men") && x.shades.includes(c) && picOf(x, x.styles[0] || "", c));
-    if (q) out.push({label:COL[c].n, dot:COL[c].c, imgs:[picOf(q, q.styles[0] || "", c)[0]], go:`g=${g}&col=${c}`}); }
+    const ok = x => (g === "men" ? isM(x) : isW(x)) && !["caps", "bags", ...(g === "men" ? [] : ["jackets", "shirts"])].includes(x.cat)
+      && (cats[x.cat] || 0) < (g === "men" ? 1 : 2) && !used.has(x) && x.shades.includes(c) && picOf(x, x.styles[0] || "", c);
+    const q = POOL.filter(ok).sort((a, b) => (g === "women" ? isFit(b) - isFit(a) : 0) || (SHOWN.has(a) - SHOWN.has(b)) || ((PRI[a.cat] ?? 9) - (PRI[b.cat] ?? 9)))[0];
+    if (q) { SHOWN.add(q); used.add(q); cats[q.cat] = (cats[q.cat] || 0) + 1; out.push({label:COL[c].n, dot:COL[c].c, imgs:[picOf(q, q.styles[0] || "", c)[0]], go:`g=${g}&col=${c}`}); } }
   return out; };
 const COLOURS_ROW = {women: colourRow("women"), men: colourRow("men")};
 const drawColours = g => { const el = $("#colourTiles"), t = COLOURS_ROW[g].length ? COLOURS_ROW[g] : [["black", BY.zip], ["pearl", BY.houston], ["blush", BY.girly], ["cream", CAP]].map(([c, p]) => ({label:COL[c].n, dot:COL[c].c, imgs:[p.f], go:"col=" + c}));
