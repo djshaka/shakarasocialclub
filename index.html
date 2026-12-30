@@ -1233,6 +1233,8 @@ const COL = {
 };
 const SHADE_GROUPS = [["Neutrals", ["pearlw","black","chalk","taupe","caramel","chocolate"]], ["Pinks and reds", ["blush","petal","hotpink","fuchsia","red","wine"]],
   ["Purples and yellows", ["lavender","butter","hilite","marigold","mustard"]], ["Oranges", ["peach","tangerine"]], ["Greens and blues", ["mint","lime","sage","emerald","powder","turquoise","denim","cobalt"]], ["Prints", ["leopard","cheetah","zebra"]]];
+const W_OUT = {club:["racingls","boxytee","racingjacket","denimjacket","overshirt","knittop"]};
+const wOut = (g, night, q) => g === "women" && (W_OUT[night] || []).includes(q.id);
 const NIGHTS = [
   {id:"brunch", n:"Brunch", img:"img/cut/w-girly-front.png", lead:["girly|cheetah", "rose|cheetah", "golfpolo"], print:"cheetah", bg:"radial-gradient(70% 60% at 30% 20%,#F6C99B,transparent),linear-gradient(160deg,#E8A87C,#B8504A)"},
   {id:"sundown", n:"Sundown", img:"img/cut/tee-houston-front.png", lead:["knittop", "linenshirt", "culotte", "golfpolo"], bg:"radial-gradient(60% 45% at 50% 70%,#FFD08A,transparent),linear-gradient(180deg,#F6A55E,#D9604F 55%,#5A1418)"},
@@ -1346,10 +1348,10 @@ const MEGA = {
       ["Help", [["Help Centre","route:/help"],["Shipping","route:/help/shipping"],["Size swaps and returns","route:/help/returns"],["Sizing","route:/help/sizing"],["Get on the list","jump:#rsvp"]]]]},
   women: {big:[["Women's home","route:/women"],["What's new","go:g=women&line=week"],["Matching sets","go:g=women&cat=sets"],["Shop by colour","route:/colours/women"],["Under $50","go:g=women&max=50"],["The Pink Script Set","go:line=pinkset"],["The Studio Set","go:line=studio"],["The Arch Window","go:line=arch"]],
     cols:[["Clothes", [["Hoodies","go:g=women&cat=hoodies"],["Jackets","go:g=women&cat=jackets"],["Tees","go:g=women&cat=tees"],["Shirts","go:g=women&cat=shirts"],["Pants","go:g=women&cat=pants"],["Shorts","go:g=women&cat=shorts"],["Active","go:g=women&cat=active"],["Sets","go:g=women&cat=sets"]]],
-      ["Accessories", [["Caps","go:cat=caps"],["Bags","go:cat=bags"]]], ["Nights", NIGHT_LINKS("women")]]},
+      ["Accessories", [["Caps","go:cat=caps"],["Bags","go:cat=bags"]]], ["Shop by occasion", NIGHT_LINKS("women")]]},
   men: {big:[["Men's home","route:/men"],["What's new","go:g=men&line=week"],["Shop by colour","route:/colours/men"],["Under $50","go:g=men&max=50"],["The City Collection","go:line=city"],["The Club Jackets","go:line=jackets"],["The Club Basics","go:g=men&line=basics"],["The Arch Window","go:line=arch"]],
     cols:[["Clothes", [["Jackets","go:g=men&cat=jackets"],["Hoodies","go:g=men&cat=hoodies"],["Tees","go:g=men&cat=tees"],["Shirts","go:g=men&cat=shirts"],["Pants","go:g=men&cat=pants"],["Shorts","go:g=men&cat=shorts"]]],
-      ["Cities", CITY.map(p => [p.city, "id:" + p.id])], ["Accessories", [["Caps","go:cat=caps"],["Bags","go:cat=bags"]]], ["Nights", NIGHT_LINKS("men")]]},
+      ["Cities", CITY.map(p => [p.city, "id:" + p.id])], ["Accessories", [["Caps","go:cat=caps"],["Bags","go:cat=bags"]]], ["Shop by occasion", NIGHT_LINKS("men")]]},
   nights: {big:[["The Shakara nights edit","route:/story/nights"],["The calendar","jump:#nights"],["Get on the list","jump:#rsvp"]],
     cols:[["Shop by occasion", NIGHTS.map(n => [n.n, n.sealed ? "toast:" + n.sealed : "go:night=" + n.id])], ["The club", [["Shakara Airlines","jump:#highlights"],["Shakara Yacht Club","jump:#highlights"]]]]},
   acc: {big:[["All accessories","go:line=acc"],["The Club Cap","id:cap"]], cols:[["Accessories", [["Caps","go:cat=caps"],["Bags","go:cat=bags"]]]]}
@@ -1508,7 +1510,7 @@ const drawColours = g => { const el = $("#colourTiles"), t = COLOURS_ROW[g].leng
   el.style.setProperty("--n", t.length); el.innerHTML = t.map(tile).join(""); };
 drawColours("women");
 const drawNights = g => { const side = q => g === "men" ? q.g !== "women" : q.g !== "men";
-  $("#nightTiles").innerHTML = NIGHTS.map(n => tile(n.sealed ? {label:n.n, bg:n.bg, sealed:1, tag:"Sealed", toast:n.sealed, jump:"#highlights"} : {label:n.n, bg:n.bg, imgs:[(leadPiece(n, side) || nextPiece(q => q.night.includes(n.id) && side(q)) || {f:n.img}).f], go:`g=${g}&night=${n.id}`})).join(""); };
+  $("#nightTiles").innerHTML = NIGHTS.map(n => tile(n.sealed ? {label:n.n, bg:n.bg, sealed:1, tag:"Sealed", toast:n.sealed, jump:"#highlights"} : {label:n.n, bg:n.bg, imgs:[(leadPiece(n, q => side(q) && !wOut(g, n.id, q)) || nextPiece(q => q.night.includes(n.id) && side(q) && !wOut(g, n.id, q)) || {f:n.img}).f], go:`g=${g}&night=${n.id}`})).join(""); };
 drawNights("women");
 const trow = $("#trow");
 trow.innerHTML = (TREND.length >= 4 ? TREND : [BY.zip, BY.houston, BY.girly, BY.ikoyi, BY.pant, BY.hollywood, CAP, BY.dallas, BY.berlin]).map(pcard).join("");
@@ -1652,7 +1654,7 @@ function shopItems(f) { const F = f || FILT;
   const it = ALL.filter(p => (F.g === "men" ? p.g !== "women" : F.g === "women" ? p.g !== "men" : true)
     && (!F.line || (LINES[F.line] && LINES[F.line][1](p)))
     && (!F.cat || (F.cat === "sets" ? (SET.includes(p) || STUDIO.includes(p)) : F.cat === "city" ? CITY.includes(p) : p.cat === F.cat))
-    && (!F.col || p.shades.includes(F.col)) && (!F.night || p.night.includes(F.night)) && (!F.max || (p.num && p.num < +F.max)) && (!F.size || p.sizes.includes(F.size)));
+    && (!F.col || p.shades.includes(F.col)) && (!F.night || (p.night.includes(F.night) && !wOut(F.g, F.night, p))) && (!F.max || (p.num && p.num < +F.max)) && (!F.size || p.sizes.includes(F.size)));
   if (F.sort === "new") it.sort((a, b) => WEEK_SET.has(b) - WEEK_SET.has(a));
   if (F.sort === "featured") { const ord = new Map([...new Set([...POOL, ...ALL])].map((q, i) => [q, i])); it.sort((a, b) => ord.get(a) - ord.get(b)); }
   if (F.g === "women") it.sort((a, b) => (b.g === "women") - (a.g === "women"));
@@ -1813,7 +1815,7 @@ function drawStory(key) {
       <div class="sec car">${head(`What's new <em>this week.</em>`)}<div class="prow">${week.map(p => pcard(p)).join("")}</div><div class="carfoot"><button class="pill" type="button" data-go="g=${g}&line=week">Shop what's new</button>${arrows}</div></div>
       <div class="sec">${head(`Explore the <em>collections.</em>`)}<div class="tiles c2" style="--n:4">${COLS[g].map(tile).join("")}</div></div>
       <div class="sec">${head(`Shop by <em>colour.</em>`)}<div class="tiles" style="--n:6">${shadeTiles(spin(colours, WEEK % Math.max(1, colours.length)).slice(0, 6))}</div><button class="pill" type="button" data-route="/colours/${g}" style="margin-top:30px">See all ${colours.length} colours</button></div>
-      <div class="sec">${head(`Shop by <em>occasion.</em>`)}<div class="tiles" style="--n:${NIGHTS.length}">${NIGHTS.map(n => tile(n.sealed ? {label:n.n, bg:n.bg, sealed:1, tag:"Sealed", toast:n.sealed, jump:"#highlights"} : {label:n.n, bg:n.bg, imgs:[(leadPiece(n, x => sideOk(g, x)) || ALL.filter(x => sideOk(g, x) && x.night.includes(n.id))[0] || {f:n.img}).f], go:`g=${g}&night=${n.id}`})).join("")}</div></div>
+      <div class="sec">${head(`Shop by <em>occasion.</em>`)}<div class="tiles" style="--n:${NIGHTS.length}">${NIGHTS.map(n => tile(n.sealed ? {label:n.n, bg:n.bg, sealed:1, tag:"Sealed", toast:n.sealed, jump:"#highlights"} : {label:n.n, bg:n.bg, imgs:[(leadPiece(n, x => sideOk(g, x) && !wOut(g, n.id, x)) || ALL.filter(x => sideOk(g, x) && !wOut(g, n.id, x) && x.night.includes(n.id))[0] || {f:n.img}).f], go:`g=${g}&night=${n.id}`})).join("")}</div></div>
       <div class="sec">${head(`Catch the <em>highlights.</em>`)}<div class="hcards">${HL.map(hcard).join("")}</div></div>
     </div>
     <div class="newband"><h2>New to <em>Shakara?</em></h2><p>Made to order in your size and shade. The list hears about every drop first.</p><button class="pill" type="button" data-route="/story/new-to-shakara">Start here</button></div>`;
