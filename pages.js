@@ -100,7 +100,7 @@ a.chip{text-decoration:none}
 .xp-dot{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:50%;border:1px solid rgba(20,4,5,.2);vertical-align:-1px}
 .xp-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}
 .xp-acts label{display:flex;align-items:center;gap:8px;font:400 14px/1 var(--body);color:var(--mute)}
-.xp-acts select{width:auto;min-height:38px;padding:0 10px;border-radius:8px;font-size:15px}
+.xp-acts select{width:auto;min-height:38px;padding:0 10px;border-radius:8px;font-size:16px} /* 16px: iPhone Safari zooms into smaller fields (site test Dec 30, PHONE-10) */
 .xp-acts button{border:0;background:none;padding:6px 0;font:500 14px/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .xp-made{margin:12px 0 0;font-size:14px;color:var(--ink2)}
 .xp-sum{position:sticky;top:calc(var(--hdrH,66px) + 14px);display:grid;gap:12px;padding:24px;border-radius:18px;background:var(--tile)}
@@ -307,7 +307,7 @@ function drawSitemap(el) {
     <section class="xp-smg"><h2 class="xp-h2">The Spring Drop</h2><div class="xp-smc">
       ${col("#/story/spring-drop", "The Spring Drop", [link("#/shop?line=week", "What's new this week"), link("#/shop", "Shop all"), link("#/shop?max=50", "Under $50")])}
       ${col("#/shop", "Collections", Object.entries(LINES).filter(([k]) => k !== "week").map(([k, v]) => link(`#/shop?line=${k}`, v[0])))}
-      ${col("#/story/nights", "Stories", [link("#/story/new-to-shakara", "New to Shakara"), link("#/story/nights", "The Shakara nights"), link("#/story/studio", "The Studio Set"), link("#/story/spring-drop", "The Spring Drop")])}
+      ${col("#/story/nights", "Stories", [link("#/story/new-to-shakara", "New to Shakara"), link("#/story/nights", "Shop by occasion"), link("#/story/studio", "The Studio Set"), link("#/story/spring-drop", "The Spring Drop")])}
       ${col("#/colours/women", "Colours", [link("#/colours/women", "Women's colours"), link("#/colours/men", "Men's colours")])}</div></section>
     <section class="xp-smg"><h2 class="xp-h2">Help and the club</h2><div class="xp-smc">
       ${col("#/help", "Help Centre", HELP.map(t => link(`#/help/${t.id}`, t.t)))}
@@ -354,7 +354,7 @@ const bagList = q1("#bag-list");
 if (bagList && "MutationObserver" in window) new MutationObserver(() => { if (onBag()) drawBag(q1("#xpage")); }).observe(bagList, {childList: true});
 const searchHash = v => "#/search?q=" + encodeURIComponent(String(v).replace(/[#&?]/g, " ").trim());
 const findPieces = raw => { const words = raw.toLowerCase().split(/\s+/).filter(Boolean);
-  return ALL.filter(p => { const hay = [p.name, p.eye, p.line, p.cat, ...p.shades.map(c => COL[c].n)].join(" ").toLowerCase(); return words.every(w => hay.includes(w.replace(/s$/, ""))); }); };
+  return ALL.filter(p => { const hay = [p.name, p.eye, p.line, p.cat, ...p.shades.map(c => COL[c].n), ...p.night.map(id => (NIGHTS.find(n => n.id === id) || {}).n || "")].join(" ").toLowerCase(); return words.every(w => hay.includes(w.replace(/s$/, ""))); }); };
 const trendWords = () => { const w = qa("#srch-trend button").map(b => b.textContent.trim()).filter(Boolean); return w.length ? w : ["Hoodie", "Tee", "Pink script", "Cap"]; };
 let bigView = false;
 function drawSearch(h, el) {
@@ -409,26 +409,28 @@ function drawNewTo(el) {
     </div>`;
 }
 const NIGHT_WORDS = {
-  brunch: ["Brunch runs long.", "Soft colours, a good tee and somewhere to be after."],
+  brunch: ["Brunch.", "Dressed up or dressed down. Pink Cheetah, soft colours and a good tee."],
   sundown: ["Sundown.", "The day party at golden hour. Linen, light layers and open air."],
-  owambe: ["Owambe.", "Big party, big family, big entrance. Arrive like you meant it."],
-  club: ["Club night.", "Afrohouse till late. Black, the script, and a jacket for the walk out."],
-  pilates: ["Pilates morning.", "The class, then coffee. The Studio Set in your shade."]
+  run: ["Run Club.", "Miles first, coffee after. Biker shorts, the sports bra and a tank that breathes."],
+  club: ["Club Night.", "Afrohouse till late. Leopard, the crop and something fitted. Made to be seen in."],
+  pilates: ["Pilates Morning.", "The class, then coffee. The Studio Set in your shade."]
 };
-const NIGHT_PICKS = {brunch: ["girly", "cap", "linenshirt"], sundown: ["jorts", "muscletank", "tote"], owambe: ["rugby", "ikoyi", "archw"], club: ["racingjacket", "zip", "denimjacket"], pilates: ["bra", "shorts", "leggings"]};
 function drawNights(el) {
-  setTitle("The Shakara nights");
-  const used = new Set();
-  const piecesFor = n => { const own = pick(NIGHT_PICKS[n.id] || []).filter(p => p.night.includes(n.id));
-    const rest = spin(ALL.filter(p => p.num && p.night.includes(n.id) && !own.includes(p)), WEEK % 7);
-    const out = []; for (const p of [...own, ...rest]) { if (out.length >= 3) break; if (!used.has(p)) { used.add(p); out.push(p); } } return out; };
-  const chapters = OPEN_NIGHTS.map((n, k) => { const ps = piecesFor(n), [h, line] = NIGHT_WORDS[n.id] || [n.n + ".", ""], total = items({night: n.id}).length;
-    return `<section class="xp-ch${k % 2 ? " rev" : ""}" aria-label="${n.n}"><div class="xp-art" style="--bg2:${n.bg}">${ps.map((p, i, a) => `<img class="xf${a.length}-${i}" src="${p.id === "ikoyi" ? p.b : p.f}" alt="${esc(p.name)}" loading="lazy">`).join("")}</div>
-      <div class="xp-ct"><p class="kick">${n.n} · ${count(total, "piece", "pieces")}</p><h2>${h}</h2><p>${line}</p><a class="pill" href="#/shop?night=${n.id}">Shop ${n.n}</a></div></section>`; }).join("");
+  setTitle("Shop by occasion");
+  const used = new Set(), ok = (n, p) => p.g !== "men" && !wOut("women", n.id, p);
+  const fill = (out, list) => { for (const x of list) { if (out.length >= 3) break; if (!used.has(x.src) && !out.some(y => y.p === x.p)) { used.add(x.src); out.push(x); } } return out; };
+  const leadOf = n => (n.lead || []).map(s => { const [id, c] = s.split("|"), p = BY[id]; if (!p || !p.night.includes(n.id) || !ok(n, p)) return null;
+    const src = c ? (p.pics["|" + c] || [])[0] : p.f; return src ? {p, src} : null; }).filter(Boolean);
+  const picks = new Map(OPEN_NIGHTS.map(n => [n.id, fill([], leadOf(n))]));
+  const piecesFor = n => fill(picks.get(n.id), spin(ALL.filter(p => p.num && p.night.includes(n.id) && ok(n, p)), WEEK % 7)
+    .sort((a, b) => (b.g === "women") - (a.g === "women")).map(p => { const pr = nightPrint(p, n.id); return {p, src: pr ? picIn(p, pr) : p.f}; }));
+  const firsts = [];
+  const chapters = OPEN_NIGHTS.map((n, k) => { const ps = piecesFor(n), [h, line] = NIGHT_WORDS[n.id] || [n.n + ".", ""], total = items({g: "women", night: n.id}).length; if (ps[0]) firsts.push(ps[0].src);
+    return `<section class="xp-ch${k % 2 ? " rev" : ""}" aria-label="${n.n}"><div class="xp-art" style="--bg2:${n.bg}">${ps.map((x, i, a) => `<img class="xf${a.length}-${i}" src="${x.src}" alt="${esc(x.p.name)}" loading="lazy">`).join("")}</div>
+      <div class="xp-ct"><p class="kick">${n.n} · ${count(total, "piece", "pieces")}</p><h2>${h}</h2><p>${line}</p><div class="xp-btns"><a class="pill" href="#/shop?g=women&night=${n.id}">Shop women's</a><a class="pill l" href="#/shop?g=men&night=${n.id}">Shop men's</a></div></div></section>`; }).join("");
   const sealed = NIGHTS.filter(n => n.sealed).map(n => `<div class="xp-sealed"><p class="kick">Sealed</p><h2>${n.n}</h2><p>${n.sealed}</p><a class="pill w" href="#rsvp">Get on the list</a></div>`).join("");
-  const lead = pick(["zip", "linenshirt", "bra"]);
-  el.innerHTML = hero(NIGHTS.find(n => n.id === "club") ? NIGHTS.find(n => n.id === "club").bg : ROOM.wine, lead.map(p => p.f),
-      "The Shakara <em>nights.</em>", `${Cap(WORD(OPEN_NIGHTS.length))} nights, ${WORD(OPEN_NIGHTS.length)} moods, and what to wear to each.`, `<a class="pill w" href="#/shop">Shop every night</a>`)
+  el.innerHTML = hero(NIGHTS.find(n => n.id === "club") ? NIGHTS.find(n => n.id === "club").bg : ROOM.wine, firsts.slice(0, 3),
+      "Shop by <em>occasion.</em>", `${Cap(WORD(OPEN_NIGHTS.length))} occasions, and what to wear to each.`, `<a class="pill w" href="#/shop?g=women">Shop women's</a>`)
     + chapters + sealed + `<div class="wrap"><section class="xp-s"><h2 class="sh">The <em>calendar.</em></h2><p class="xp-lead">Afrohouse, house and culture. Rooftops, lounges and long tables. New dates go up as they are booked; the list hears first.</p>
       <div class="xp-btns"><a class="pill" href="#nights">See the calendar</a><a class="pill l" href="#rsvp">Get on the list</a></div></section></div>` + newBand();
 }
@@ -505,7 +507,7 @@ XP.push({test: h => /^\/legal\/(privacy|terms|accessibility)\/?$/.test(h), draw:
   cols.innerHTML = [
     fold("help", "Help", [L("#/help", "Help Centre"), ...HELP.map(t => L(`#/help/${t.id}`, t.t))]),
     fold("", "Shop", [L("#/women", "Women's"), L("#/men", "Men's"), L("#/story/spring-drop", "The Spring Drop"), L("#/colours/women", "Colours"), L("#/shop?max=50", "Under $50"), L("#/shop?line=acc", "Accessories"), L("#/sitemap", "Sitemap")]),
-    fold("xp-about", "About", [L("#/story/new-to-shakara", "New to Shakara"), L("#/story/nights", "The nights"), L("#/story/studio", "The Studio Set"), L("#/help/the-club", "The club")]),
+    fold("xp-about", "About", [L("#/story/new-to-shakara", "New to Shakara"), L("#/story/nights", "Shop by occasion"), L("#/story/studio", "The Studio Set"), L("#/help/the-club", "The club")]),
     fold("", "Legal", [L("#/legal/privacy", "Privacy"), L("#/legal/terms", "Terms"), L("#/legal/accessibility", "Accessibility")]),
     fold("", "Contact", [L(`mailto:${EMAIL}`, EMAIL.replace("@", "@<wbr>")), L(IG, "Instagram", 1), `<p>We answer within 2 business days.</p>`, L("#/help/contact", "All the ways to reach us")])
   ].join("");
@@ -527,7 +529,7 @@ doc.addEventListener("click", e => {
   const rm = t.closest("#xpage [data-xrm]");
   if (rm) { bag.splice(+rm.dataset.xrm, 1); saveBag(); renderBag(); return; }
   const sv = t.closest("#xpage [data-xsave]");
-  if (sv) { const k = +sv.dataset.xsave, x = bag[k]; if (!x) return; saved.add(x.id); ss.set("ssc-saved", JSON.stringify([...saved]));
+  if (sv) { const k = +sv.dataset.xsave, x = bag[k]; if (!x) return; saved.add(x.id); (typeof savedStore !== "undefined" ? savedStore.set : v => ss.set("ssc-saved", v))(JSON.stringify([...saved]));
     qa(`[data-heart="${x.id}"]`).forEach(h => h.setAttribute("aria-pressed", "true")); bag.splice(k, 1); saveBag(); renderBag(); toast("Saved for later."); return; }
   if (t.closest("#xp-checkout")) { const go = q1("#bag-go"); if (go && !go.disabled) go.click(); return; }
   const vt = t.closest("#xpage [data-xview]");
@@ -539,6 +541,6 @@ doc.addEventListener("change", e => { const s = e.target.closest && e.target.clo
   x.qty = Math.min(10, Math.max(1, parseInt(s.value, 10) || 1)); saveBag(); renderBag(); });
 doc.addEventListener("submit", e => { const f = e.target.closest && e.target.closest(".xp-sform"); if (!f) return; e.preventDefault(); const v = q1("input", f).value.trim(); if (v) location.hash = searchHash(v); });
 const xpage = q1("#xpage");
-if (xpage && "MutationObserver" in window) new MutationObserver(() => { if (xpage.classList.contains("off")) { setTitle(""); document.body.classList.remove("pg-bag"); } }).observe(xpage, {attributes: true, attributeFilter: ["class"]});
+if (xpage && "MutationObserver" in window) new MutationObserver(() => { if (xpage.classList.contains("off")) { if (typeof nameTab !== "function") setTitle(""); document.body.classList.remove("pg-bag"); } }) .observe(xpage, {attributes: true, attributeFilter: ["class"]});
 if (XP.some(x => x.test(hashNow()))) route(true);
 })();
