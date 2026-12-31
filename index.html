@@ -2033,10 +2033,11 @@ function openPdrw(kind, label, html) { pdrwKind = kind; pdrw.setAttribute("aria-
 function closePdrw() { if (pdrw.hidden) return; pdrw.classList.remove("on"); document.documentElement.classList.remove("noscroll"); setTimeout(() => { if (!pdrw.classList.contains("on")) pdrw.hidden = true; }, 320);
   if (pdrwFrom && pdrwFrom.isConnected && curPage === "product") pdrwFrom.focus({preventScroll: true}); pdrwFrom = null; }
 function sizeGuideHTML() { const p = curP; if (p.sizes.length === 1) return `<p>${p.name} comes in one size.</p>`;
-  const w = p.sizes.includes("XS"), set = w ? SIZE_CHART.women : SIZE_CHART.unisex, u = sgCm ? "cm" : "in", cv = n => sgCm ? Math.round(n * 2.54) : n;
+  const w = p.sizes.includes("XS"), set = w ? SIZE_CHART.women : SIZE_CHART.unisex, bottom = ["pants", "shorts", "skirts"].includes(p.cat) || /legging|biker/i.test(p.name),
+    keep = set.cols.map((c, i) => i).filter(i => !(bottom && i === 0)), u = sgCm ? "cm" : "in", cv = n => sgCm ? Math.round(n * 2.54) : n;
   return `<div class="sghd"><img src="${p.f}" alt=""><div><b>${p.name}</b><span>${w ? "Women's sizes XS to XL." : "Unisex sizes S to 3XL, relaxed fit."} Between two sizes? Take the bigger one for a looser fit.</span></div></div>
     <div class="seg" role="group" aria-label="Units"><button type="button" data-sgu="in" aria-pressed="${!sgCm}">in</button><button type="button" data-sgu="cm" aria-pressed="${sgCm}">cm</button></div>
-    <table class="sgt"><thead><tr><th>Size</th>${set.cols.map(c => `<th>${c} (${u})</th>`).join("")}</tr></thead><tbody>${p.sizes.filter(z => set.rows[z]).map(z => `<tr><th>${z}</th>${set.rows[z].map(([a, b]) => `<td>${cv(a)} to ${cv(b)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <table class="sgt"><thead><tr><th>Size</th>${keep.map(i => `<th>${set.cols[i]} (${u})</th>`).join("")}</tr></thead><tbody>${p.sizes.filter(z => set.rows[z]).map(z => `<tr><th>${z}</th>${keep.map(i => set.rows[z][i]).map(([a, b]) => `<td>${cv(a)} to ${cv(b)}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <p>These are body measurements. Measurements of each finished piece come after our sample wash test.</p>
     <h4>How to measure</h4><ol><li><b>Chest or bust:</b> around the fullest part, tape level under your arms.</li><li><b>Waist:</b> around your natural waist, the narrowest part.</li><li><b>Hip:</b> around the fullest part of your hips, feet together.</li></ol>
     <p>Still not sure? Email info@shakarasocialclub.com with your usual size and we will help.</p>`; }
