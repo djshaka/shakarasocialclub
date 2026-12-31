@@ -16,8 +16,8 @@ const I = {
   find: SVG('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')
 };
 const SITE = "Shakara Social Club", TITLE0 = doc.title;
-const EMAIL = "info@shakarasocialclub.com", IG = "https://www.instagram.com/shakara.social.club/";
-const MAIL = `<a href="mailto:${EMAIL}">${EMAIL}</a>`, IGA = `<a href="${IG}" target="_blank" rel="noopener">@shakara.social.club</a>`;
+const EMAIL = "info@shakarasocialclub.com", IG = "https://www.instagram.com/shakarasocialclub/";
+const MAIL = `<a href="mailto:${EMAIL}">${EMAIL}</a>`, IGA = `<a href="${IG}" target="_blank" rel="noopener">@shakarasocialclub</a>`;
 const SHADES = new Set(ALL.flatMap(p => p.shades)).size;
 const LS_ADD = (typeof TEE_STYLES !== "undefined" && TEE_STYLES.ls) ? TEE_STYLES.ls.add : 10;
 const WORD = n => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n);
