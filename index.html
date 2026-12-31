@@ -981,6 +981,7 @@ html.noscroll{overflow:hidden}
       <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
       <label for="f-phone">Phone <small>Optional. Texts about your night only.</small><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
       <label for="f-host">Which VIP host invited you? <small>Optional</small><input id="f-host" name="host"></label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="check" for="f-ok"><input id="f-ok" type="checkbox" name="ok" required><span>Email me club news and invites. One click to unsubscribe, any time. We never sell your info.</span></label>
       <button class="pill" type="submit">RSVP</button>
       <p class="msg" id="rsvp-msg" role="status"></p>
@@ -2158,7 +2159,23 @@ try { const u = new URL(location.href);
     [...$("#fb-stars").children].forEach((x, k) => x.classList.toggle("on", k < stars)); });
   f.addEventListener("submit", e => { e.preventDefault(); $("#fb-msg").textContent = stars ? "Thank you. Sending opens soon. For now, email info@shakarasocialclub.com." : "Pick a rating first."; });
 })();
-$("#rsvp").addEventListener("submit", e => { e.preventDefault(); $("#rsvp-msg").textContent = "The list opens soon. To get on it now, email info@shakarasocialclub.com with LIST in the subject."; });
+$("#rsvp [type=submit]").disabled = false;
+$("#rsvp").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.currentTarget, msg = $("#rsvp-msg"), btn = f.querySelector("[type=submit]");
+  if (f.elements.website.value) return;
+  const first = f.elements.first.value.trim(), email = f.elements.email.value.trim();
+  if (!first) { msg.textContent = "Add your first name."; f.elements.first.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Add a real email."; f.elements.email.focus(); return; }
+  if (!f.elements.ok.checked) { msg.textContent = "Tick the box so we can email you."; return; }
+  btn.disabled = true; msg.textContent = "Sending...";
+  const body = new URLSearchParams({"entry.2020784100": first, "entry.449068938": email, "entry.2135461128": f.elements.phone.value.trim(), "entry.1654791156": f.elements.host.value.trim(), "entry.313216205": "yes", "entry.635268998": location.pathname + location.hash});
+  try {
+    await fetch("https://docs.google.com/forms/d/e/1FAIpQLSflXAympvdd4E8QH3thcgkpB63D5eHnI6eQ6yjb0rTvg18kkQ/formResponse", {method: "POST", mode: "no-cors", body});
+    f.reset(); msg.textContent = "You're on the list. Every drop and every night, to you first.";
+  } catch (_) { msg.textContent = "That did not go through. Check your connection and try again."; }
+  btn.disabled = false;
+});
 addEventListener("keydown", e => { if (e.key === "Escape") { closeAll(); $("#fb").classList.remove("on"); } });
 const wide = matchMedia("(min-width: 861px)");
 const setCols = () => $$(".fcol").forEach(d => d.open = wide.matches);
