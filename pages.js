@@ -245,7 +245,7 @@ const HELP = [
       ["what", "What is Shakara Social Club?", `<p>A contemporary social club with a personalized calendar, meaningful hospitality and opportunities to connect. Intentional nights where music, art, hospitality and ambitious people come together, and clothes made to be seen in. Curated by DJ SHAKA.</p><p><a href="#/story/new-to-shakara">New to Shakara? Start here</a></p>`],
       ["word", "What does shakara mean?", `<p><b>shakara</b>, adj. stylish, impressive, worth showing off. To show off, to pose, to arrive like you meant it.</p>`],
       ["list", "What do I get on the list?", `<ul><li>You hear about every drop before the launch.</li><li>Invites the public never sees.</li><li>The calendar of nights, sent to you first.</li></ul><p><a href="#rsvp">Get on the list</a></p>`],
-      ["nights", "What are the nights?", `<p>Afrohouse, house and culture. Rooftops, lounges and long tables. New dates go up as they are booked, and the list hears first.</p><p><a href="#nights">See the calendar</a> or <a href="#/story/nights">shop by occasion</a>.</p>`],
+      ["nights", "What are the nights?", `<p>Afrobeats, amapiano, Afrohouse and culture. Rooftops, lounges and long tables. New dates go up as they are booked, and the list hears first.</p><p><a href="#nights">See the calendar</a> or <a href="#/story/nights">shop by occasion</a>.</p>`],
       ["sealed", "What are the sealed series?", `<p>Shakara Airlines, Shakara Yacht Club and The Drink Series are being made now. They stay sealed until the list opens them.</p>`],
       ["launch", "When is the launch?", `<p>The official launch is Saturday, March 6. Checkout opens that day.</p>`]]}
 ];
@@ -412,7 +412,7 @@ const NIGHT_WORDS = {
   brunch: ["Brunch.", "Dressed up or dressed down. Pink Cheetah, soft colours and a good tee."],
   sundown: ["Sundown.", "The day party at golden hour. Linen, light layers and open air."],
   run: ["Run Club.", "Miles first, coffee after. Biker shorts, the sports bra and a tank that breathes."],
-  club: ["Club Night.", "Afrohouse till late. Leopard, the crop and something fitted. Made to be seen in."],
+  club: ["Club Night.", "Afrobeats, amapiano and Afrohouse till late. Leopard, the crop and something fitted. Made to be seen in."],
   pilates: ["Pilates Morning.", "The class, then coffee. The Studio Set in your shade."]
 };
 function drawNights(el) {
@@ -431,7 +431,7 @@ function drawNights(el) {
   const sealed = NIGHTS.filter(n => n.sealed).map(n => `<div class="xp-sealed"><p class="kick">Sealed</p><h2>${n.n}</h2><p>${n.sealed}</p><a class="pill w" href="#rsvp">Get on the list</a></div>`).join("");
   el.innerHTML = hero(NIGHTS.find(n => n.id === "club") ? NIGHTS.find(n => n.id === "club").bg : ROOM.wine, firsts.slice(0, 3),
       "Shop by <em>occasion.</em>", `${Cap(WORD(OPEN_NIGHTS.length))} occasions, and what to wear to each.`, `<a class="pill w" href="#/shop?g=women">Shop women's</a>`)
-    + chapters + sealed + `<div class="wrap"><section class="xp-s"><h2 class="sh">The <em>calendar.</em></h2><p class="xp-lead">Afrohouse, house and culture. Rooftops, lounges and long tables. New dates go up as they are booked; the list hears first.</p>
+    + chapters + sealed + `<div class="wrap"><section class="xp-s"><h2 class="sh">The <em>calendar.</em></h2><p class="xp-lead">Afrobeats, amapiano, Afrohouse and culture. Rooftops, lounges and long tables. New dates go up as they are booked; the list hears first.</p>
       <div class="xp-btns"><a class="pill" href="#nights">See the calendar</a><a class="pill l" href="#rsvp">Get on the list</a></div></section></div>` + newBand();
 }
 function drawStudio(el) {
