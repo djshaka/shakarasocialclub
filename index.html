@@ -1345,6 +1345,8 @@ ALL.forEach(p => PRINTS_MADE.forEach(k => {
   if (["girly", "zip", "pant", "rose"].includes(p.id)) p.pics["|" + k] = [`img/cut/colours/${p.id}-${k}-front.png`, `img/cut/colours/${p.id}-${k}-back.png`];
   else if (STUDIO.includes(p)) { const pic = `img/cut/colours/${p.id}-${k}-front.png`; p.pics["|" + k] = [pic, pic]; }
 }));
+if (BY.zipjacket) { PRINTS_MADE.forEach(k => { const pic = `img/cut/colours/zipjacket-${k}-front.png`; BY.zipjacket.pics["|" + k] = [pic, pic]; });
+  BY.zipjacket.groups = [...BY.zipjacket.groups, SHADE_GROUPS.find(g => g[0] === "Prints")]; BY.zipjacket.shades = BY.zipjacket.groups.flatMap(g => g[1]); }
 const priceOf = (p, style) => p.num + (TEE_STYLES[style] ? TEE_STYLES[style].add : 0);
 const picOf = (p, style, col) => p.pics[(p.styles.length ? style : "") + "|" + col];
 BY.culotteband.groups = SHADE_GROUPS.map(([n, cs]) => [n, cs.filter(c => c !== "black")]); BY.culotteband.shades = BY.culotteband.groups.flatMap(g => g[1]); delete BY.culotteband.pics["|black"];
@@ -1558,7 +1560,7 @@ const CATS = {
     {label:"Leggings", bg:ROOM.pearl, imgs:[BY.leggings ? (picOf(BY.leggings, BY.leggings.styles[0] || "", "black") || [BY.leggings.f])[0] : BY.pant.f], id:BY.leggings ? "leggings" : "pant"},
     {label:"Biker Shorts", bg:ROOM.pearl, imgs:[(picOf(BY.shorts, BY.shorts.styles[0] || "", "blush") || [BY.shorts.f])[0]], id:"shorts"},
     {label:"Tops", bg:ROOM.pearl, imgs:[sidePic("women", "tees", "lavender", BY.girly.f)], go:"g=women&cat=tees"}, {label:"Pants", bg:ROOM.pearl, imgs:[BY.pant.f], go:"g=women&cat=pants"},
-    {label:"Hoodies", bg:ROOM.pearl, imgs:[sidePic("women", "hoodies", "blush", BY.zip.f)], go:"g=women&cat=hoodies"}, {label:"Jackets", bg:ROOM.pearl, imgs:[sidePic("women", "jackets", "blush", (BY.racingjacket || BY.arch).f)], go:"g=women&cat=jackets"}],
+    {label:"Hoodies", bg:ROOM.pearl, imgs:[sidePic("women", "hoodies", "blush", BY.zip.f)], go:"g=women&cat=hoodies"}, {label:"Jackets", bg:ROOM.pearl, imgs:[BY.zipjacket ? "img/cut/colours/zipjacket-cheetah-front.png" : sidePic("women", "jackets", "blush", (BY.racingjacket || BY.arch).f)], go:"g=women&cat=jackets"}],
   men: [{label:"Jackets", bg:ROOM.pearl, imgs:[sidePic("men", "jackets", "black", BY.arch.f)], go:"g=men&cat=jackets"}, {label:"Hoodies", bg:ROOM.pearl, imgs:[sidePic("men", "hoodies", "black", BY.arch.f)], go:"g=men&cat=hoodies"},
     {label:"Tees", bg:ROOM.pearl, imgs:[BY.boxytee ? (picOf(BY.boxytee, BY.boxytee.styles[0] || "", "black") || [BY.boxytee.f])[0] : BY.houston.b], go:"g=men&cat=tees"}, {label:"Polos & Shirts", bg:ROOM.pearl, imgs:[(BY.golfpolo || ALL.find(x => isM(x) && x.cat === "shirts") || BY.polo).f], go:"g=men&cat=shirts"},
     {label:"Pants", bg:ROOM.pearl, imgs:[sidePic("men", "pants", "taupe", BY.houston.b)], go:"g=men&cat=pants"}, {label:"Shorts", bg:ROOM.pearl, imgs:[sidePic("men", "shorts", "black", BY.shorts.f)], go:"g=men&cat=shorts"},
